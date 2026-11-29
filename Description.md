@@ -48,7 +48,9 @@ Below are the screenshots for commit history
 
 | # | Date | Screenshot |
 |---|---|---|
-| 1 | TODO | ![Board 1](images/board-1.png) |
+| 1 | TODO | ![Board 1](
+<img width="1440" height="647" alt="issue_board1" src="https://github.com/user-attachments/assets/9c3eb247-6ed7-4bc9-8d3c-b7f9fda285cf" />
+) |
 | 2 | TODO | ![Board 2](images/board-2.png) |
 | 3 | TODO | ![Board 3](images/board-3.png) |
 | 4 | TODO | ![Board 4](images/board-4.png) |
