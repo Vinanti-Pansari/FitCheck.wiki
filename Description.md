@@ -22,6 +22,17 @@ Sign in (email or Google)
 > **TODO (screenshot):** GitHub → Insights → Commits, or the commit list on `main`.
 
 ![Commit history](images/commit-history.png)
+<img width="1440" height="726" alt="FE_Commits6" src="https://github.com/user-attachments/assets/945b34e4-be9c-4419-bd80-0bd9390527ba" />
+<img width="1440" height="718" alt="FE_Commits5" src="https://github.com/user-attachments/assets/e9b5a585-c530-4da2-9eff-f0cffdefa5aa" />
+<img width="1440" height="650" alt="FE_Commits4" src="https://github.com/user-attachments/assets/fd9cad50-c085-47ca-bee3-cad3c7ad4082" />
+<img width="1438" height="653" alt="FE_Commits3" src="https://github.com/user-attachments/assets/8f30c8cf-f225-4e07-ab02-56c468ce96fc" />
+<img width="1438" height="650" alt="FE_Commits2" src="https://github.com/user-attachments/assets/02236a16-6b18-4208-82bf-d9b702bfa2f2" />
+<img width="1423" height="641" alt="FE_Commits1" src="https://github.com/user-attachments/assets/b83caa80-d77a-4ee6-b33c-ee9d3938b04c" />
+<img width="1600" height="296" alt="BE_Commits4" src="https://github.com/user-attachments/assets/46110318-caed-4e07-b6cf-fb2ff958fbe8" />
+<img width="1600" height="984" alt="BE_Commits3" src="https://github.com/user-attachments/assets/39bea1f5-ab0b-47e7-9a3f-ddd8095e3fe8" />
+<img width="1600" height="1003" alt="BE_Commits2" src="https://github.com/user-attachments/assets/b319d0fb-9da1-42d6-a69c-074912d7e978" />
+<img width="1600" height="1370" alt="BE_Commits1" src="https://github.com/user-attachments/assets/d791a65b-aa9d-4ab3-91d7-6d412e162ac5" />
+
 
 ## Issue board over time
 
