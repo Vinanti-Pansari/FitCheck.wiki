@@ -44,17 +44,17 @@ Below are the screenshots for commit history
 
 ## Issue board over time
 
-> **TODO (5 screenshots):** the GitHub Project board at 5 points during the project, oldest first.
-
-| # | Date | Screenshot |
-|---|---|---|
-| 1 | TODO | ![Board 1](
 <img width="1440" height="647" alt="issue_board1" src="https://github.com/user-attachments/assets/9c3eb247-6ed7-4bc9-8d3c-b7f9fda285cf" />
-) |
-| 2 | TODO | ![Board 2](images/board-2.png) |
-| 3 | TODO | ![Board 3](images/board-3.png) |
-| 4 | TODO | ![Board 4](images/board-4.png) |
-| 5 | TODO | ![Board 5](images/board-5.png) |
+
+<img width="1440" height="642" alt="issue_board3" src="https://github.com/user-attachments/assets/17aa69e9-0987-454f-aaca-2e1740c5d24c" />
+
+<img width="1440" height="729" alt="issue_board5" src="https://github.com/user-attachments/assets/48b6d67a-6a4c-4a13-94f1-96d7d92f2f6f" />
+
+<img width="1440" height="722" alt="issue_board7" src="https://github.com/user-attachments/assets/80b5b422-d860-4db3-9e70-08fd93c8948f" />
+
+<img width="1440" height="732" alt="issue_board8" src="https://github.com/user-attachments/assets/413f3372-df9b-48eb-8fe3-b4196666f1ca" />
+
+
 
 ## Major code files (frontend)
 
