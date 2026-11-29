@@ -19,9 +19,8 @@ Sign in (email or Google)
 
 ## History of commits
 
-> **TODO (screenshot):** GitHub → Insights → Commits, or the commit list on `main`.
+Below are the screenshots for commit history
 
-![Commit history](images/commit-history.png)
 <img width="1440" height="726" alt="FE_Commits6" src="https://github.com/user-attachments/assets/945b34e4-be9c-4419-bd80-0bd9390527ba" />
 
 <img width="1440" height="718" alt="FE_Commits5" src="https://github.com/user-attachments/assets/e9b5a585-c530-4da2-9eff-f0cffdefa5aa" />
