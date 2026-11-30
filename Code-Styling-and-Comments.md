@@ -89,19 +89,93 @@ const journeyPoints = rangeWeeks.map((week) => ({
 <details name="styling-be">
 <summary><b>Naming (camelCase)</b></summary>
 
-> **TODO (backend team):** naming rules for variables, functions, files, routes and constants, with examples from the backend code.
+| What | Style | Examples |
+|---|---|---|
+| Variables and functions | camelCase | `outfitId`, `getUserFitList`, `requireAuthentication`, `createDependencies` |
+| Controller factory functions | `create` + PascalCase + `Controller` | `createAnalyzeController`, `createSaveFavouritesController` |
+| Files | camelCase | `analyzeController.js`, `outfits.js`, `firebaseAdmin.js` |
+| Route files | camelCase + `Routes` | `fitcheckRoutes.js`, `authRoutes.js` |
+| HTTP route paths | camelCase (legacy FitCheck API) | `/api/analyze`, `/api/getMyFitList`, `/api/saveFavourites` |
+| Nested REST-style paths | kebab-case segments | `/api/outfits/:outfitId/style-tips`, `/api/outfits/:outfitId/photo` |
+| Constants | UPPER_SNAKE_CASE | `COLLECTIONS`, `FIT_LIST_PAGE_SIZE`, `REQUEST_ID_HEADER`, `GA4_CLIENT_ID_HEADER` |
+| Custom error classes | PascalCase + `Error` | `OutfitNotFoundError`, `ProfileNotFoundError` |
+| Firestore collection names | lowercase snake_case with prefix | `fitcheck_outfit_details`, `fitcheck_outfit_analysis_scores` |
+| Cloud Logging `logType` / GA4 event names | snake_case | `http_request`, `service_call`, `outfit_analyzed`, `user_session_created` |
+| Environment variables | UPPER_SNAKE_CASE | `GOOGLE_CLOUD_PROJECT`, `GEMINI_API_KEY`, `FIREBASE_STORAGE_BUCKET` |
 
 </details>
 <details name="styling-be">
 <summary><b>Comments</b></summary>
 
-> **TODO (backend team):** 2 or 3 real examples from the backend code: a file header, a function comment, and a comment explaining why.
+Every backend file starts with a one-line header. Functions and non-obvious blocks get short comments that explain **why**, not just what. Examples from the repo:
+
+**File header** (`services/logging.js`):
+
+```js
+// Cloud Logging wrapper, request IDs, and /analyze lifecycle step numbering.
+```
+
+**File header** (`services/analyzeService.js`):
+
+```js
+// Downloads outfit media from HTTPS URLs, then runs Gemini/ADK and saves to Firestore/Storage.
+```
+
+**Why, not just what** (`middleware/auth.js`):
+
+```js
+// checkRevoked=true so revoked tokens are rejected immediately.
+req.user = await auth.verifyIdToken(match[1], true);
+```
+
+**Why, not just what** (`services/analyzeService.js`):
+
+```js
+// Only public HTTPS URLs are allowed (blocks SSRF via private IPs).
+```
+
+**Inline on a route** (`routes/fitcheckRoutes.js`):
+
+```js
+router.get("/outfits/:outfitId/style-tips", getStyleTips); // Fresh AI tips, not persisted
+```
 
 </details>
 <details name="styling-be">
 <summary><b>Other conventions</b></summary>
 
-> **TODO (backend team):** error handling, logging, linting and anything else the backend follows.
+**Error handling**
+
+- Controllers return HTTP status codes with plain JSON messages (`{ error: "..." }` or `{ success: false, message: "..." }`). They do **not** return stack traces or internal details to the client.
+- `app.js` has a global Express error handler: logs `http_error` to Cloud Logging and responds with `500` and `{ error: "Internal server error" }`.
+- Domain errors use small custom classes (`OutfitNotFoundError`, `ProfileNotFoundError`) and map to `404` in the controller `catch` blocks.
+- Auth failures in `requireAuthentication` return `401` with a fixed message; unexpected verification failures call `next(error)` for the global handler.
+- Gemini/ADK and Storage failures are caught in services; pending outfits may be marked `status: "failed"` when safe.
+
+**Logging**
+
+- `services/logging.js` writes structured JSON to **Google Cloud Logging** (log name `fitcheck`) when `GOOGLE_CLOUD_PROJECT` is set; otherwise stdout.
+- Every HTTP request gets an `X-Request-Id` and an `http_request` log on response finish (method, path, status, `durationMs`).
+- External calls use `logger.logServiceCall(service, operation, fn)` — e.g. `Gemini` / `generateContent` with `durationMs` and `status: ok|error`.
+- The `/analyze` pipeline logs `analyze_lifecycle` steps (download, Gemini, Firestore) with a fixed step number map.
+- Frontend events arrive at `POST /api/log-frontend` and land in `react-frontend-logs`.
+- GA4 server events use snake_case names and never include passwords, tokens, or PII (`services/ga4.js`).
+
+**Tests**
+
+- `npm test` runs Node’s built-in test runner (`node --test`) under `backend/test/`. No Jest.
+- Dependencies are injected in tests (`createApp` with fake Firestore/Storage) so routes can run without cloud credentials.
+
+**Linting and format**
+
+- No ESLint or Prettier config in the backend package; style matches the existing files (2-space indent, double quotes, semicolons, `require` / `module.exports`).
+- **Zod** validates Gemini/ADK JSON shapes in `services/gemini.js` before data is saved.
+
+**Security**
+
+- All outfit and profile APIs require `Authorization: Bearer <Firebase ID token>`.
+- Media download URLs are validated (HTTPS only, SSRF checks) before the backend fetches them.
+- Secrets (`GEMINI_API_KEY`, `GA4_API_SECRET`) live in environment variables or Secret Manager on Cloud Run — never in source.
 
 </details>
 
