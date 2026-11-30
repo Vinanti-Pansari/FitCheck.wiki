@@ -42,29 +42,63 @@ FitCheck/
 └── documentation/           Presentation.pdf, Analytics&Logging report
 ```
 
-> **TODO:** the repo must have this structure. Move the frontend into `frontend/` and add the backend under `backend/`, then fill in the backend folder names to match.
 
 </details>
 <details name="code">
-<summary><b>Run it locally</b></summary>
+<summary><b>Frontend (React)</b></summary>
+
+<dl><dd>
+<br>
+
+<details name="code-fe">
+<summary><b>Run locally</b></summary>
 
 ```bash
-# Frontend
 cd frontend
 cp .env.example .env      # add the Firebase, API and Google Analytics values
 npm install
-npm start                 # http://localhost:3000
-
-# Backend
-cd backend
-npm install
-npm start                 # TODO (backend team): port and required env values
+npm start                 # opens http://localhost:3000
 ```
 
 </details>
-<details name="code">
-<summary><b>Deploy</b></summary>
+<details name="code-fe">
+<summary><b>Deploy to Cloud Run</b></summary>
 
-The frontend is built into a Docker image (`frontend/Dockerfile`) and deployed to **Cloud Run** (us-west1). TODO (backend team): backend deploy steps.
+The frontend is built into a Docker image (`frontend/Dockerfile`: React build, served by nginx) and deployed to **Google Cloud Run** in `us-west1`.
+
+```bash
+cd frontend
+gcloud run deploy fitcheck-frontend --source . --region us-west1 --project YOUR_PROJECT_ID
+```
+
+- `--source .` builds the image from `frontend/Dockerfile` with Cloud Build.
+- Replace `YOUR_PROJECT_ID` with the Google Cloud project ID.
+- When it finishes, the command prints the service URL: [https://fitcheck-frontend-35306326656.us-west1.run.app](https://fitcheck-frontend-35306326656.us-west1.run.app).
+
+</details>
+
+</dd></dl>
+
+</details>
+<details name="code">
+<summary><b>Backend (Express / Node)</b></summary>
+
+<dl><dd>
+<br>
+
+<details name="code-be">
+<summary><b>Run locally</b></summary>
+
+> **TODO (backend team):** commands to run the backend locally, the port, and the required environment values.
+
+</details>
+<details name="code-be">
+<summary><b>Deploy to Cloud Run</b></summary>
+
+> **TODO (backend team):** the Cloud Run deploy command for the backend (with `YOUR_PROJECT_ID` in place of the project), the region, and the service URL.
+
+</details>
+
+</dd></dl>
 
 </details>
