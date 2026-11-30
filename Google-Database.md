@@ -1,26 +1,25 @@
-FitCheck uses **Google Cloud Firestore** (Native mode), in Firebase project `fitcheck-685be`. Photos and voice notes are stored in **Firebase Storage**, and Firestore keeps only their links.
+FitCheck uses **Google Cloud Firestore** (Native mode), in Firebase project `fitcheck-685be`. Photos and voice notes are stored in **Firebase Storage**, and Firestore keeps only their links. The **frontend** (React) reads and writes some data directly, and the **backend** (Express API) handles the rest.
 
 _Click a section to expand it._
 
 <details name="database">
 <summary><b>Part 1: Setup and structure</b></summary>
 
-#### Setup
+### Shared setup
 
 1. Created Firebase project `fitcheck-685be` and enabled **Firestore** (Native mode) and **Storage**.
 2. Enabled **Firebase Authentication** (email/password and Google).
-3. Added security rules (`firestore.rules`, `storage.rules`) so that each user can only read and write their own data.
-4. The frontend connects with the Firebase web keys in `.env` (`REACT_APP_FIREBASE_*`). The backend connects with the Firebase Admin SDK on Cloud Run.
+3. Added security rules (`firestore.rules`, `storage.rules`) so that each user can only read and write their own data from the browser.
 
-> **TODO (backend team):** region of the database, and how the backend authenticates (service account).
+### Frontend
 
-#### Collections
+#### How the frontend connects
 
-Each collection says which part of the app writes to it: the **frontend** (React, straight to Firestore) or the **backend** (Express API).
+The React app uses the **Firebase web SDK**, started in `services/firebase.js` with the keys in `.env` (`REACT_APP_FIREBASE_*`). Every request is made as the signed-in user, so the security rules below apply to it.
 
-##### `outfits`: one document per uploaded outfit
+#### `outfits` collection: one document per uploaded outfit
 
-**Written by:** frontend (`services/outfitStorage.js`). **Read by:** backend APIs.
+Written by the frontend in `services/outfitStorage.js`.
 
 | Field | Type | Example |
 |---|---|---|
@@ -33,15 +32,9 @@ Each collection says which part of the app writes to it: the **frontend** (React
 | `analysisId` | string | the `outfitId` returned by the analysis |
 | `createdAt` | timestamp | server time |
 
-##### Backend collections
-
-**Written by:** backend.
-
-> **TODO (backend team):** add each backend collection the same way (name, "Written by", and a field table): users/profile, analysis results (scores, feedback, best occasion), favorites, style tips.
-
 #### Firebase Storage folders
 
-**Written by:** frontend (photos and voice notes upload straight from the browser).
+Uploaded straight from the browser.
 
 | Path | Holds |
 |---|---|
@@ -51,7 +44,9 @@ Each collection says which part of the app writes to it: the **frontend** (React
 
 #### Security rules
 
-`firestore.rules`: a signed-in user can read only outfits where `userId` is their uid, and can create one only with those 8 fields. Outfits can't be edited or deleted from the app.
+These rules apply to the frontend, which talks to Firestore and Storage directly from the browser. The backend uses the Firebase Admin SDK, which is not limited by these rules.
+
+`firestore.rules`: a signed-in user can read only outfits where `userId` is their uid, and can create one only with these 8 fields. Outfits can't be edited or deleted from the app.
 
 ```
 match /outfits/{outfitId} {
@@ -68,29 +63,54 @@ match /outfits/{outfitId} {
 
 `storage.rules`: only the signed-in owner can read, upload or delete files in `outfits/{userId}/`, and uploads must be images or audio under 10 MB.
 
-> **TODO (screenshot):** Firestore console with the collections, and one document opened.
+### Backend
+
+> **TODO (backend team):**
+> - How the backend connects: Firebase Admin SDK on Cloud Run, the service account, and the database region.
+> - How each API call checks the user (Firebase ID token).
+> - Each backend collection with a field table, the same way as `outfits` above: users/profile, analysis results (scores, feedback, best occasion), favorites, style tips.
+
+**Screenshots:** Firestore console with the collections, and one document opened.
+
+⬇️ DROP: Firestore collections
+
+⬇️ DROP: one document opened
 
 </details>
 <details name="database">
 <summary><b>Part 2: How data is added, updated and removed</b></summary>
 
-**Done by:** **Frontend** means the React app writes straight to Firestore or Storage. **Backend API** means the app calls the API, and the backend runs the query.
+### Frontend: written directly to Firestore and Storage
 
-| Action in the app | Done by | What changes | Query |
+| Action in the app | What changes | Query |
+|---|---|---|
+| Upload an outfit: photo step | **Add** the photo file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/photo.jpg"))` |
+| Upload an outfit: voice step | **Add** the voice file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/voice.webm"))` |
+| Analysis finishes | **Add** an `outfits` document | `addDoc(collection(db, "outfits"), { userId, outfitName, … })` |
+| Change the profile photo | **Add / replace** the profile photo file | `uploadBytes(ref(storage, "profile/{uid}.jpg"))` |
+| Remove a photo before saving | No database change: the draft is discarded | none |
+
+### Backend: through the API
+
+The app calls these APIs; the backend runs the Firestore query.
+
+| Action in the app | What changes | API call | Firestore query |
 |---|---|---|---|
-| Upload an outfit: photo step | Frontend | **Add** file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/photo.jpg"))` |
-| Upload an outfit: voice step | Frontend | **Add** file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/voice.webm"))` |
-| Analysis finishes | Frontend | **Add** an `outfits` document | `addDoc(collection(db, "outfits"), { userId, outfitName, … })` |
-| Analysis | Backend API | **Add** the analysis result | TODO (backend): e.g. `db.collection(...).doc(outfitId).set(...)` |
-| Open My Fits | Backend API | **Read** the user's outfits, newest first, 1 page at a time | `GET /api/getMyFitList?page=N` → TODO (backend query, e.g. `where("userId","==",uid).orderBy("createdAt","desc")`) |
-| Open Favorites, pick a style | Backend API | **Read** favorites in that category | `GET /api/getFavouriteList?page=N&category=Casual` → TODO (backend query) |
-| Tap the heart on a fit | Backend API | **Update** the favorite flag | `PUT /api/saveFavourites` with `{ outfitId, favourite: true }` |
-| Untap the heart | Backend API | **Update** (remove from favorites) | `PUT /api/saveFavourites` with `{ outfitId, favourite: false }` |
-| Save the profile | Backend API | **Update** name, style goal, aesthetics | `PATCH /api/profile` |
-| Change the profile photo | Frontend + Backend API | **Add / replace** the file and **update** `photoURL` | `uploadBytes(ref(storage, "profile/{uid}.jpg"))`, then `PATCH /api/profile { photoURL }` |
-| Home dashboard | Backend API | **Read** averages and weekly scores | `GET /api/getAverageAnalysis`, `GET /api/getStyleJourney` |
-| Remove a photo before saving | Frontend | No database change: the draft is discarded | none |
+| Upload an outfit: analysis | **Add** the analysis result | `POST /api/analyze` | TODO (backend) |
+| Open My Fits | **Read** the user's outfits, newest first, one page at a time | `GET /api/getMyFitList?page=N` | TODO (backend) |
+| Open Favorites, pick a style | **Read** favorites in that category | `GET /api/getFavouriteList?page=N&category=Casual` | TODO (backend) |
+| Tap the heart on a fit | **Update**: add to favorites | `PUT /api/saveFavourites` with `{ outfitId, favourite: true }` | TODO (backend) |
+| Untap the heart | **Update**: remove from favorites | `PUT /api/saveFavourites` with `{ outfitId, favourite: false }` | TODO (backend) |
+| Save the profile | **Update** name, style goal, aesthetics | `PATCH /api/profile` | TODO (backend) |
+| Change the profile photo | **Update** `photoURL` on the profile | `PATCH /api/profile` with `{ photoURL }` | TODO (backend) |
+| Home dashboard | **Read** averages and weekly scores | `GET /api/getAverageAnalysis`, `GET /api/getStyleJourney` | TODO (backend) |
 
-> **TODO (screenshots, before and after):** for one add (new outfit), one update (favorite on and off) and one remove, show the Firestore document before and after.
+### Before and after
+
+| | Before | After |
+|---|---|---|
+| **Add** a new outfit | ⬇️ DROP | ⬇️ DROP |
+| **Update** a favorite (heart on) | ⬇️ DROP | ⬇️ DROP |
+| **Remove** a favorite (heart off) | ⬇️ DROP | ⬇️ DROP |
 
 </details>
