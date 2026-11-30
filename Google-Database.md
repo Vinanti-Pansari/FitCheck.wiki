@@ -4,9 +4,8 @@ _Click a section to expand it._
 
 <details name="database">
 <summary><b>Part 1: Setup and structure</b></summary>
-
-
-  <details name="setup">
+<summary><b></b></summary>
+<details name="setup">
 
 <summary><b>Shared setup</b></summary>
 
