@@ -12,7 +12,7 @@ _Click a section to expand it._
 **Google Cloud Logging (frontend):** `frontend/src/services/logger.js` sends each entry (`level`, `event`, `details`, `url`, `timestamp`) to `POST /api/log-frontend`, which writes it to the `react-frontend-logs` log. It logs:
 
 - every API call: `<apiName>_success` or `<apiName>_failure`, with status and time taken,
-- Firebase steps: Google popup, email sign-in, Storage uploads, saving the outfit record,
+- Firebase steps: Google popup, email sign-in, Storage uploads,
 - sign-out, including the 2-hour inactivity timeout,
 - every Google Analytics event, and uncaught errors.
 

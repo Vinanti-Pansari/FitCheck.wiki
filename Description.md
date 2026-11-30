@@ -88,7 +88,7 @@ All paths are under `frontend/src/`.
 | `averageAnalysisApi.js`, `styleJourneyApi.js` | Data for the Home dashboard and graph. |
 | `tipsApi.js` | Style tips for one outfit. |
 | `profileApi.js` | Reads and updates the profile, and uploads the profile photo. |
-| `outfitStorage.js` | Uploads the outfit photo and voice note to Firebase Storage, and saves the outfit record in Firestore. |
+| `outfitStorage.js` | Uploads the outfit photo and voice note to Firebase Storage. |
 | `googlePhotos.js` | Google Photos Picker: lets the user choose a photo from their Google Photos account. |
 | `imageUpload.js` | Prepares a photo before upload: shrinks large photos and converts iPhone HEIC photos to JPEG. |
 | `contactApi.js` | Sends the Contact form message to the backend (`POST /sendMessage`). |
@@ -118,7 +118,7 @@ All paths are under `frontend/src/`.
 
 | Component | What it does |
 |---|---|
-| `Navbar`, `Header`, `Sidebar`, `Footer` | Top navigation and profile menu, page header, the signed-in side menu, and the footer. |
+| `Navbar`, `Sidebar`, `Footer` | Top navigation and profile menu, the signed-in side menu, and the footer on public pages. |
 | `FitCard` | One outfit card: photo, name, score and favorite heart. |
 | `JourneyGraph` | The Style Journey line graph on Home. |
 | `ScoreRing`, `Progress` | The round overall score and the score bars on Home. |
@@ -128,7 +128,7 @@ All paths are under `frontend/src/`.
 | `Loader` | Loading spinner. |
 | `GoogleSignInButton` | The "Sign in with Google" button. |
 | `FormInput`, `FormTextarea`, `PasswordInput` | Form fields with labels and error messages; the password field has show and hide. |
-| `Button`, `Link`, `Image`, `Card`, `InfoBlock` | Basic building blocks used across pages. |
+| `Link`, `Image` | Styled link and image, used on the Welcome and About pages. |
 | `ScrollToTop` | Scrolls to the top of the page on every page change. |
 
 #### Shared data and assets
