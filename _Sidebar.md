@@ -4,7 +4,7 @@
 - [Intro](Intro)
 - [Description](Description)
 - [Demonstration of Application working](Demonstration-of-Application-working)
-- ["Google Database"](Google-Database)
+- [Google Database](Google-Database)
 - [Code Styling and Comments](Code-Styling-and-Comments)
 - [Code](Code)
 - [Presentation + YouTube Video](Presentation-+-YouTube-Video)
