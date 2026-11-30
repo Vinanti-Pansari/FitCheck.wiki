@@ -1,3 +1,5 @@
+
+<details>
 <summary><b>Commit History</b> (frontend and backend)</summary>
 
 #### Frontend commits
