@@ -25,9 +25,7 @@ _Click a section to expand it._
 <details name="styling-fe">
 <summary><b>Comments</b></summary>
 
-Files start with a comment saying what they do, and functions, hooks and non-obvious blocks have comments explaining what they do and why.
-
-> **TODO:** before submitting, check that every file has a header comment; the professor expects comments throughout.
+Comments have been added throughout the code: a header on each file saying what it does, and comments on functions, hooks and non-obvious blocks explaining what they do and why. Here are a few examples.
 
 **File header** (`services/logger.js`):
 
