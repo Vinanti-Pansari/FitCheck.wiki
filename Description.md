@@ -1,32 +1,3 @@
-# Description
-
-FitCheck lets a signed-in user upload an outfit photo (from their device or from **Google Photos**), record or upload a voice note about it, and choose the outfit's name, occasion and style. The backend sends the photo and audio to **Google Gemini**, which returns scores for color harmony, style matching, balance and layering, and accessories, plus feedback and the best occasion for the look. Results are stored in **Firestore**.
-
-_Click a section to expand it. Click any screenshot to open it full size._
-
-<details>
-<summary><b>How the App Works</b></summary>
-
-A signed-in user can:
-
-- upload an outfit and get Gemini's scores and feedback,
-- see their average scores and weekly **Style Journey** graph on the Home dashboard,
-- browse all their outfits in **My Fits** and save favorites,
-- read personalized **Style Tips** for each outfit, and
-- edit their **Profile** (name, style goal, favorite aesthetics, photo).
-
-#### Flow
-
-```
-Sign in (email or Google)
-   → Upload outfit: photo → voice note → details
-   → Backend: Gemini analysis + ADK agents → stored in Firestore
-   → Style Analysis page (scores and feedback)
-   → Home dashboard, My Fits, Favorites, Style Tips, Profile
-```
-
-</details>
-<details>
 <summary><b>Commit History</b> (frontend and backend)</summary>
 
 #### Frontend commits
