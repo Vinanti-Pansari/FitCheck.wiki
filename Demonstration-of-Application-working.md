@@ -1,4 +1,4 @@
-Each screenshot shows the live app at [https://fitcheck-frontend-35306326656.us-west1.run.app](https://fitcheck-frontend-35306326656.us-west1.run.app).
+Each screenshot shows the live app at [https://fitcheck-frontend-35306326556.us-west1.run.app](https://fitcheck-frontend-35306326556.us-west1.run.app).
 
 _Click a section to expand it. Click any screenshot to open it full size._
 
@@ -7,13 +7,11 @@ _Click a section to expand it. Click any screenshot to open it full size._
 
 Each team member signed in with their own account and uploaded their own outfits. Each user sees only their own outfits, scores and Style Journey.
 
-**Vinanti Pansari: Home dashboard**
+**Vinanti Pansari**
 
-⬇️ DROP SCREENSHOT HERE: Vinanti's Home page
-
-**Vinanti Pansari: Style Analysis result**
-
-⬇️ DROP SCREENSHOT HERE: one of Vinanti's Style Analysis pages
+| Home dashboard: 28 outfits, average score 78/100, Style Journey and top looks | Style Analysis: "Trench coat white crop top", score 78 |
+|---|---|
+| [![Vinanti's Home dashboard](images/demo-vinanti-home.png)](images/demo-vinanti-home.png) | [![Vinanti's Style Analysis result](images/demo-vinanti-style-analysis.png)](images/demo-vinanti-style-analysis.png) |
 
 **Prachee Patil: Home dashboard**
 
@@ -37,25 +35,31 @@ Each team member signed in with their own account and uploaded their own outfits
 
 FitCheck reads photos from the user's **Google Photos** account through the Google Photos Picker. Adding a new photo there and analyzing it in FitCheck updates the user's results.
 
-**Step 1: Before.** The Home dashboard before the new outfit (number of outfits, average score and Style Journey).
+**Step 1: Before.** A new account with no outfits yet: 0 outfits, no average score and an empty Style Journey.
 
-⬇️ DROP SCREENSHOT HERE: Home before
+[![Home dashboard before any outfit](images/demo-gp-1-home-before.png)](images/demo-gp-1-home-before.png)
 
-**Step 2: Add the photo to Google Photos.** A new outfit photo uploaded to the user's Google Photos account.
+**Step 2: Choose Google Photos.** Upload Outfit → Choose a photo → **From Google Photos**.
 
-⬇️ DROP SCREENSHOT HERE: the new photo in Google Photos
+[![Add a photo: From this device or From Google Photos](images/demo-gp-2-choose-google-photos.png)](images/demo-gp-2-choose-google-photos.png)
 
-**Step 3: Pick it in FitCheck.** Upload Outfit → Choose photo → **From Google Photos**, then the new photo is selected in the picker.
+**Step 3: Pick the new photo.** The Google Photos Picker shows the photo just added to the user's Google Photos account (under "Today"), and it is selected.
 
-⬇️ DROP SCREENSHOT HERE: the Google Photos Picker with the photo selected
+[![Google Photos Picker with the new photo selected](images/demo-gp-3-google-photos-picker.png)](images/demo-gp-3-google-photos-picker.png)
 
-**Step 4: The new result.** Gemini's scores and feedback for the new outfit.
+**Step 4: The photo is loaded in FitCheck.**
 
-⬇️ DROP SCREENSHOT HERE: Style Analysis for the new outfit
+[![The selected photo in the Upload Outfit step](images/demo-gp-4-photo-selected.png)](images/demo-gp-4-photo-selected.png)
 
-**Step 5: After.** The Home dashboard now counts one more outfit, and the average score and Style Journey include it.
+**Step 5: The new result.** Gemini scores the new outfit ("Camel coat white shirt skirt", score 95) with strengths, next direction and detailed scores.
 
-⬇️ DROP SCREENSHOT HERE: Home after
+[![Style Analysis for the new outfit, score 95](images/demo-gp-5-analysis-result.png)](images/demo-gp-5-analysis-result.png)
+
+**Step 6: After.** The Home dashboard has changed: 2 outfits uploaded, average score 94/100, the Average Analysis is filled in, and the new looks appear under "Your looks for six weeks".
+
+| Before | After |
+|---|---|
+| [![Home before](images/demo-gp-1-home-before.png)](images/demo-gp-1-home-before.png) | [![Home after: 2 outfits, 94/100](images/demo-gp-6-home-after.png)](images/demo-gp-6-home-after.png) |
 
 </details>
 <details name="demo">
@@ -63,17 +67,23 @@ FitCheck reads photos from the user's **Google Photos** account through the Goog
 
 On step 2 of Upload Outfit, the user either **records a voice note** in the browser (up to 2 minutes, using the microphone) or **uploads an audio file** (MP3, WAV or M4A, up to 25 MB). The audio is saved to Firebase Storage, and its link is sent with the photo for analysis, so Gemini can use what the user says in its feedback.
 
-**Gathering audio: recording a voice note**
+**Gathering audio**
 
-⬇️ DROP SCREENSHOT HERE: the voice step while recording or after recording
+| Step 2 of Upload Outfit: record a voice note or upload an audio file | The voice note is recorded and ready ("Voice Note Ready"), with playback |
+|---|---|
+| [![Voice note step before recording](images/demo-audio-1-voice-step.png)](images/demo-audio-1-voice-step.png) | [![Voice note ready](images/demo-audio-2-voice-note-ready.png)](images/demo-audio-2-voice-note-ready.png) |
 
-**Same photo, without a voice note.** The result uses the photo only.
+**Step 3: outfit details.** The outfit name, occasion (Work) and style (Casual) are added, then **Analyze outfit**.
 
-⬇️ DROP SCREENSHOT HERE: Style Analysis without a voice note
+[![Outfit details step](images/demo-audio-3-details.png)](images/demo-audio-3-details.png)
 
-**Same photo, with a voice note** (for example: "I'm wearing this to a job interview and feel a bit overdressed"). The feedback now reflects what the user said.
+**How the voice note changes the output: the same photo, analyzed twice**
 
-⬇️ DROP SCREENSHOT HERE: Style Analysis with a voice note
+| Without a voice note: "Camel coat white shirt skirt", score 95 | With a voice note: "Camel Coat White Shirt Plaid Skirt", score 90 |
+|---|---|
+| [![Analysis without a voice note](images/demo-gp-5-analysis-result.png)](images/demo-gp-5-analysis-result.png) | [![Analysis with a voice note](images/demo-audio-4-analysis-with-voice.png)](images/demo-audio-4-analysis-with-voice.png) |
+
+With the voice note, Gemini changes the title, the score (95 → 90) and the feedback, because it uses what the user said about the occasion as well as the photo.
 
 </details>
 <details name="demo">
