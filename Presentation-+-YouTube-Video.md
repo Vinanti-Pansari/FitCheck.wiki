@@ -1,11 +1,11 @@
 _Click a section to expand it._
 
-<details name="presentation">
+<details name="presentation" open>
 <summary><b>Presentation</b></summary>
 
-**PDF:** [Presentation.pdf](https://github.com/Vinanti-Pansari/FitCheck/blob/main/documentation/Presentation.pdf)
-
-> **TODO:** export the slide deck to PDF, name it `Presentation.pdf`, and add it to `documentation/`.
+| Presentation | Link |
+|---|---|
+| **FitCheck – Project 2 Presentation** (PDF, 15 slides) | **[Open the PDF](https://github.com/Vinanti-Pansari/FitCheck/blob/main/documentation/FitCheck_Presentation.pdf)** |
 
 </details>
 <details name="presentation">
