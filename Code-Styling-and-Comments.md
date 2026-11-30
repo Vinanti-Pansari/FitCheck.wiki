@@ -6,6 +6,7 @@ _Click a section to expand it._
 <summary><b>Frontend (React)</b></summary>
 
 <dl><dd>
+<br>
 
 <details name="styling-fe">
 <summary><b>Naming (camelCase)</b></summary>
@@ -91,6 +92,7 @@ const journeyPoints = rangeWeeks.map((week) => ({
 <summary><b>Backend (Express / Node)</b></summary>
 
 <dl><dd>
+<br>
 
 <details name="styling-be">
 <summary><b>Naming (camelCase)</b></summary>
