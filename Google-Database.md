@@ -166,12 +166,16 @@ When `POST /api/analyze` runs, the backend downloads the frontend's draft URLs, 
 `PhotoStoragePath` and `AudioStoragePath` on the media document point to these objects. `PhotoUrl` may be a signed URL or the relative API path `/api/outfits/{outfitId}/photo`.
 
 </details>
+<details name="setup">
+<summary><b>Firestore data shape</b></summary>
 
-</dd></dl>
-
-**Firestore data shape** (one outfit's fields as returned by `GET /api/getOutfitAnalysis`)
+One outfit's fields as returned by `GET /api/getOutfitAnalysis`.
 
 [![Full stored analysis — outfit, media, analysis, and scores fields](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
+
+</details>
+
+</dd></dl>
 
 </details>
 <details name="database">
@@ -215,10 +219,8 @@ The app calls these APIs; the backend runs the Firestore query in `backend/servi
 **How data is removed:** The backend does **not** delete outfit documents. Untapping the heart sets `favourite: false` on `fitcheck_outfit_details` only. Failed analyses may set `status: "failed"` on the details document.
 
 </details>
-
-</dd></dl>
-
-### Before and after
+<details name="changes">
+<summary><b>Before and after</b></summary>
 
 Screenshots showing what changes when a user uploads an outfit or toggles a favorite. Field names match `fitcheck_outfit_details` and the analysis collections above.
 
@@ -228,9 +230,11 @@ Screenshots showing what changes when a user uploads an outfit or toggles a favo
 | **Update** a favorite (heart on) | `fitcheck_outfit_details.favourite` | `favourite: false` | `favourite: true` |
 | **Remove** a favorite (heart off) | `fitcheck_outfit_details.favourite` | `favourite: true` | `favourite: false` |
 
-**Favorite toggle in the app** (same outfit — heart off vs heart on; Favorites page updates when `favourite: true`)
+**Favorite toggle in the app** (heart on in My Fits → the outfit appears in Favorites, because `favourite: true`)
 
-[![My Fits: heart off, heart on, and Favorites page after saving](images/favorites-heart-toggle.png)](images/favorites-heart-toggle.png)
+| My Fits: heart on for "Business Outfit with voice note" | Favorites: the same outfit under "Your liked fits" |
+|---|---|
+| [![My Fits with the heart on](images/gdb-my-fits-heart.png)](images/gdb-my-fits-heart.png) | [![Favorites page showing the liked outfit](images/gdb-favorites-page.png)](images/gdb-favorites-page.png) |
 
 **After a successful analyze** (`POST /api/analyze` then `GET /api/getOutfitAnalysis`)
 
@@ -239,5 +243,9 @@ Screenshots showing what changes when a user uploads an outfit or toggles a favo
 **Photo and voice context sent to Gemini for that outfit**
 
 [![Photo and voice note in the Gemini payload](images/gemini-payload-photo-voice.png)](images/gemini-payload-photo-voice.png)
+
+</details>
+
+</dd></dl>
 
 </details>
