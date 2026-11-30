@@ -117,21 +117,25 @@ The backend answers with the id of the saved result:
 { "status": "success", "outfitId": "ed676136-32b4-4d0b-8488-10065ce8c318" }
 ```
 
-⬇️ DROP SCREENSHOT HERE: Network tab, the analyze request's Payload
+**Gemini's raw JSON (before ADK validation)**
 
-⬇️ DROP SCREENSHOT HERE: Network tab, the analyze request's Response
+[![Gemini outfit analysis JSON returned from generateContent](images/gemini-json-before-adk.png)](images/gemini-json-before-adk.png)
+
+**What the client gets back from the API**
+
+[![POST /api/analyze immediate response and GET /api/getOutfitAnalysis full analysis](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
 
 **Call 2: the app loads the result.** `GET /api/getOutfitAnalysis?userId=…&outfitId=…` returns Gemini's scores (color harmony, style matching, balance and layering, accessories), the overall score and the feedback.
 
-⬇️ DROP SCREENSHOT HERE: Network tab, the getOutfitAnalysis Response
-
 **Call 3: style tips.** `GET /api/outfits/{outfitId}/style-tips` returns the best occasion and the style tips shown on the Tips page.
 
-⬇️ DROP SCREENSHOT HERE: Network tab, the style-tips Response
+[![GET /api/outfits/:id/style-tips — Gemini style tips response](images/api-style-tips-response.png)](images/api-style-tips-response.png)
 
 **Backend code that calls Gemini with the photo and audio**
 
-⬇️ DROP SCREENSHOT HERE: the backend Gemini call (from the backend team)
+[![Gemini generateContent — SDK call and how the photo is sent as inline base64](images/gemini-api-calls.png)](images/gemini-api-calls.png)
+
+[![Gemini request payload with photo and voice note](images/gemini-payload-photo-voice.png)](images/gemini-payload-photo-voice.png)
 
 </details>
 <details name="demo">
@@ -144,10 +148,20 @@ FitCheck uses two Google ADK agents:
 
 **Agent code**
 
-⬇️ DROP SCREENSHOT HERE: the AestheticAnalyzer and StyleMentor code (from the backend team)
+The **FeedbackTransformAgent** runs on Gemini's raw output to validate and normalize the JSON before it is saved.
 
-**Deployed agents**
+[![ADK InMemoryRunner calling FeedbackTransformAgent on Gemini output](images/adk-feedback-transform-runner.png)](images/adk-feedback-transform-runner.png)
 
-⬇️ DROP SCREENSHOT HERE: the agents deployed in the Google Cloud console (from the backend team)
+[![FeedbackTransformAgent class and passing ADK validation tests](images/adk-feedback-transform-agent.png)](images/adk-feedback-transform-agent.png)
+
+**Deployed on Google Cloud Run**
+
+The FitCheck backend runs on **Cloud Run** in `us-central1`, with Gemini, Firebase, and CORS settings wired through environment variables.
+
+[![FitCheck backend deployed on Cloud Run — image, resources, and environment variables](images/cloud-run-backend-deployed.png)](images/cloud-run-backend-deployed.png)
+
+[![fitcheck-api live on Cloud Run — service URL and observability metrics](images/cloud-run-fitcheck-api-observability.png)](images/cloud-run-fitcheck-api-observability.png)
+
+[![gcloud deploy verification and /api/health check](images/cloud-run-deploy-health-check.png)](images/cloud-run-deploy-health-check.png)
 
 </details>
