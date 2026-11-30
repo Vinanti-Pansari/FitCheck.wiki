@@ -110,10 +110,14 @@ The app calls these APIs; the backend runs the Firestore query.
 
 ### Before and after
 
-| | Before | After |
-|---|---|---|
-| **Add** a new outfit | ⬇️ DROP | ⬇️ DROP |
-| **Update** a favorite (heart on) | ⬇️ DROP | ⬇️ DROP |
-| **Remove** a favorite (heart off) | ⬇️ DROP | ⬇️ DROP |
+Screenshots from the **Firebase console** (Firestore and Storage), taken before and after each action in the app, so the change in the data is visible.
+
+> **TODO (backend team):** take these screenshots in the collections the backend writes to, and name the collection and field under each screenshot. Use the same document for before and after, and make the changed field visible.
+
+| Action in the app | Database | Before | After |
+|---|---|---|---|
+| **Add** a new outfit | Firestore: TODO (backend) collection of analysis results; Storage: `outfits/` folder | ⬇️ DROP: collection before the upload | ⬇️ DROP: the new document, opened |
+| **Update** a favorite (heart on) | Firestore: TODO (backend) collection and favorite field | ⬇️ DROP: the document with the field `false` | ⬇️ DROP: the same document with the field `true` |
+| **Remove** a favorite (heart off) | Firestore: TODO (backend) collection and favorite field | ⬇️ DROP: the document with the field `true` | ⬇️ DROP: the same document with the field `false` |
 
 </details>
