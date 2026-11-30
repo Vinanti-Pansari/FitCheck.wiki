@@ -46,7 +46,8 @@ All paths are under `frontend/src/`.
 | `index.js` | Starts React, Google Analytics, click tracking and error logging, and logs `app_loaded`. |
 | `App.jsx` | Sets up the routes, public and signed-in-only pages, the toast system, and page-view tracking. |
 | `context/AuthContext.jsx` | Keeps the signed-in Firebase user, signs out, and signs the user out after 2 hours of inactivity. |
-| `redux/store.js`, `redux/slices/` | Redux store for the session user and app state. |
+| `redux/store.js`, `redux/slices/` | Redux store: `appSlice` (session user), `formSlice` (form state), `themeSlice` (light and dark theme). |
+| `redux/reduxHooks.js` | Short hooks for reading and updating the Redux state from components. |
 
 #### Pages (`pages/`)
 
@@ -63,6 +64,18 @@ All paths are under `frontend/src/`.
 | `Profile` | `/profile` | Name, style goal, aesthetics and profile photo. |
 | `About`, `Contact` | `/about`, `/contact` | About the team, and a contact form. |
 
+#### Page helpers
+
+| File | What it does |
+|---|---|
+| `pages/UploadOutfit/components/StepBar.jsx` | The 1-2-3 progress bar at the top of Upload Outfit. |
+| `pages/UploadOutfit/components/PhotoStep.jsx` | Step 1: choose a photo from the device or Google Photos, preview, zoom, replace or remove it. |
+| `pages/UploadOutfit/components/VoiceStep.jsx` | Step 2: record a voice note or upload an audio file, play it back, replace or clear it. |
+| `pages/UploadOutfit/components/VoiceRecorder.jsx` | The in-browser recorder (microphone, up to 2 minutes). |
+| `pages/UploadOutfit/components/DetailsStep.jsx` | Step 3: outfit name, occasion and style. |
+| `pages/SignIn/hooks/useGoogleSignIn.js` | Google sign-in popup, then creates the backend session (`POST /auth/session`). |
+| `pages/WeeklyTips/useTipsOutfit.js` | Loads the outfit photo for the Tips page; the tips still show if the photo fails. |
+
 #### Services (`services/`): all calls to the backend and Google
 
 | File | What it does |
@@ -77,16 +90,65 @@ All paths are under `frontend/src/`.
 | `profileApi.js` | Reads and updates the profile, and uploads the profile photo. |
 | `outfitStorage.js` | Uploads the outfit photo and voice note to Firebase Storage, and saves the outfit record in Firestore. |
 | `googlePhotos.js` | Google Photos Picker: lets the user choose a photo from their Google Photos account. |
+| `imageUpload.js` | Prepares a photo before upload: shrinks large photos and converts iPhone HEIC photos to JPEG. |
+| `contactApi.js` | Sends the Contact form message to the backend (`POST /sendMessage`). |
+| `contactValidation.js` | Checks the Contact form fields and returns an error message for each one. |
 | `apiError.js` | Turns any failed request into a clear message for the user. |
 | `analytics.js` | Google Analytics 4: page views and events. |
 | `logger.js` | Sends frontend logs to the backend, which writes them to Google Cloud Logging. |
 
-#### Hooks and components
+#### Hooks (`hooks/`)
+
+| Hook | What it does |
+|---|---|
+| `useAccountAuth` | Email sign-up and sign-in, with friendly error messages. |
+| `useFits` | Loads My Fits or Favorites one page at a time, and starts again when the filter changes. |
+| `useInfiniteScroll` | Loads the next page when the user scrolls near the end of the list. |
+| `useMasonry` | Masonry grid for My Fits and Favorites: each card keeps its own photo height. |
+| `useLikedFits` | Remembers which fits the user liked in this browser. |
+| `useAverageAnalysis` | Loads the Home dashboard averages. |
+| `useStyleJourney` | Loads the weekly Style Journey scores and outfits for the Home graph. |
+| `useOutfitAnalysis` | Loads one outfit's analysis and turns it into what the Style Analysis page shows. |
+| `usePhotoUpload` | Holds the chosen photo and uploads it to Firebase Storage. |
+| `useVoiceUpload` | Holds the voice note and uploads it to Firebase Storage. |
+| `useAudioRecorder` | Records audio from the microphone in the browser. |
+| `useGooglePhotosPicker` | Opens the Google Photos Picker and returns the chosen photo. |
+
+#### Components (`components/`)
+
+| Component | What it does |
+|---|---|
+| `Navbar`, `Header`, `Sidebar`, `Footer` | Top navigation and profile menu, page header, the signed-in side menu, and the footer. |
+| `FitCard` | One outfit card: photo, name, score and favorite heart. |
+| `JourneyGraph` | The Style Journey line graph on Home. |
+| `ScoreRing`, `Progress` | The round overall score and the score bars on Home. |
+| `StyleAnalysis/*` | Parts of the Style Analysis page: score ring, score bars, palette chips, tags, photo, info cards. |
+| `Modal` | Pop-up window, used to choose a photo or audio source. |
+| `Toast` | The success, error and info message shown at the bottom of the screen. |
+| `Loader` | Loading spinner. |
+| `GoogleSignInButton` | The "Sign in with Google" button. |
+| `FormInput`, `FormTextarea`, `PasswordInput` | Form fields with labels and error messages; the password field has show and hide. |
+| `Button`, `Link`, `Image`, `Card`, `InfoBlock` | Basic building blocks used across pages. |
+| `ScrollToTop` | Scrolls to the top of the page on every page change. |
+
+#### Shared data and assets
 
 | Folder | What it holds |
 |---|---|
-| `hooks/` | Reusable logic, such as `useFits` (paged lists), `useStyleJourney`, `usePhotoUpload`, `useVoiceUpload`, `useAudioRecorder`, `useGooglePhotosPicker`, `useInfiniteScroll`. |
-| `components/` | Reusable UI, such as `Navbar`, `Sidebar`, `FitCard`, `JourneyGraph`, `Modal`, `Loader`, `Toast`, `StyleAnalysis/*`. |
+| `data/aesthetics.js` | The style list (Casual, Streetwear, Formal, Vintage, Minimalist) used on Upload, Favorites and Profile. |
+| `data/fitRanges.js` | The week ranges for the Home dropdown (one to six weeks). |
+| `assets/` | Images, illustrations and SVG icons. |
+| `styles/index.css` | Global styles. |
+
+#### Project and deployment files (under `frontend/`)
+
+| File | What it does |
+|---|---|
+| `public/index.html` | The single HTML page the React app runs in. |
+| `package.json` | Dependencies and the start, build and test scripts. |
+| `.env.example` | Every setting the app needs (Firebase, API address, Google Analytics), without real values. |
+| `Dockerfile`, `nginx.conf` | Builds the app and serves it with nginx on Cloud Run. |
+| `firestore.rules`, `storage.rules` | Who can read and write data in Firestore and Firebase Storage. |
 
 </details>
 <details name="description">
