@@ -7,7 +7,7 @@ _Click a section to expand it._
 
 | Report | Link |
 |---|---|
-| **Analytics&Logging – Frontend** (PDF, 20 slides) | **[Open the PDF](https://github.com/Vinanti-Pansari/FitCheck/wiki/Analytics-Logging.pdf)** |
+| **Analytics&Logging – Frontend** (PDF, 20 slides) | **[Open the PDF](https://github.com/Vinanti-Pansari/FitCheck/blob/main/documentation/Analytics-Logging.pdf)** |
 
 ### 📊 Google Analytics 4
 
