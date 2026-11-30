@@ -1,4 +1,4 @@
-# Introduction
+# Fitcheck
 
 **FitCheck** is a personal styling and outfit-analysis application that helps users explore their personal style, improve outfit choices, and build confidence in what they wear.
 
