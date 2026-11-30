@@ -23,12 +23,6 @@ _Click a section to expand it._
 
 </details>
 <details name="styling-fe">
-<summary><b>Folder structure</b></summary>
-
-Code is split by job: `pages/` (one folder per screen), `components/` (reusable UI), `hooks/` (reusable logic), `services/` (every call to the backend, Firebase and Google), `context/` and `redux/` (app state), `data/` (shared lists).
-
-</details>
-<details name="styling-fe">
 <summary><b>Comments</b></summary>
 
 Files start with a comment saying what they do, and functions, hooks and non-obvious blocks have comments explaining what they do and why.
@@ -98,12 +92,6 @@ const journeyPoints = rangeWeeks.map((week) => ({
 <summary><b>Naming (camelCase)</b></summary>
 
 > **TODO (backend team):** naming rules for variables, functions, files, routes and constants, with examples from the backend code.
-
-</details>
-<details name="styling-be">
-<summary><b>Folder structure</b></summary>
-
-> **TODO (backend team):** what goes in `routes/`, `controllers/`, `middleware/`, `services/` and `models/`.
 
 </details>
 <details name="styling-be">
