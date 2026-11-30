@@ -89,15 +89,21 @@ Outfits and their results are stored in **Firestore**. The photo and voice files
 
 **Firestore: collections**
 
-⬇️ DROP SCREENSHOT HERE: Firestore with the collections listed
+Backend collections in project `fitcheck-685be`: `users`, `fitcheck_outfit_details`, `fitcheck_outfit_media`, `fitcheck_outfit_analysis`, `fitcheck_outfit_analysis_scores`. The response below merges the linked documents for one outfit after analysis.
+
+[![Collections merged — outfit, media, analysis, and scores from GET /api/getOutfitAnalysis](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
 
 **Firestore: one outfit document**
 
-⬇️ DROP SCREENSHOT HERE: one outfit document opened, showing its fields
+One completed outfit spans several documents. Example: analysis feedback and sub-scores (as stored in `fitcheck_outfit_analysis` and `fitcheck_outfit_analysis_scores`) — raw JSON from Gemini before ADK validation:
+
+[![One analysis document — fields saved to Firestore after ADK validates](images/gemini-json-before-adk.png)](images/gemini-json-before-adk.png)
 
 **Firebase Storage: an outfit's files**
 
-⬇️ DROP SCREENSHOT HERE: the outfits/{userId}/{draftId}/ folder with the photo and voice files
+The **frontend** uploads drafts to `outfits/{userId}/{draftId}/photo.*` and `voice.*`. The **backend** copies files into `outfits/{outfitId}/photos/front.*` and `outfits/{outfitId}/audio/voice-note.*`, and stores the paths on `fitcheck_outfit_media`. Below: photo and voice URLs sent from Storage into the Gemini request.
+
+[![Photo and voice files from Storage used in analysis](images/gemini-payload-photo-voice.png)](images/gemini-payload-photo-voice.png)
 
 </details>
 <details name="demo">
