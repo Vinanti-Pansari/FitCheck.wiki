@@ -1,6 +1,13 @@
+Both the frontend and the backend use consistent **camelCase** naming and are commented throughout.
+
 _Click a section to expand it._
 
 <details name="styling">
+<summary><b>Frontend (React)</b></summary>
+
+<dl><dd>
+
+<details name="styling-fe">
 <summary><b>Naming (camelCase)</b></summary>
 
 | What | Style | Examples |
@@ -14,13 +21,13 @@ _Click a section to expand it._
 | Logged event names | snake_case, as GA4 requires | `photo_selected`, `outfit_saved` |
 
 </details>
-<details name="styling">
+<details name="styling-fe">
 <summary><b>Folder structure</b></summary>
 
 Code is split by job: `pages/` (one folder per screen), `components/` (reusable UI), `hooks/` (reusable logic), `services/` (every call to the backend, Firebase and Google), `context/` and `redux/` (app state), `data/` (shared lists).
 
 </details>
-<details name="styling">
+<details name="styling-fe">
 <summary><b>Comments</b></summary>
 
 Files start with a comment saying what they do, and functions, hooks and non-obvious blocks have comments explaining what they do and why.
@@ -67,12 +74,49 @@ const journeyPoints = rangeWeeks.map((week) => ({
 ```
 
 </details>
-<details name="styling">
+<details name="styling-fe">
 <summary><b>Other conventions</b></summary>
 
 - Function components and hooks only, no class components.
 - Every API call has a timeout, and every error is turned into a plain message for the user by `services/apiError.js`.
 - No personal data is sent to Google Analytics or Cloud Logging: no passwords, tokens, typed text or full URLs.
 - ESLint with the `react-app` rules (from Create React App).
+
+</details>
+
+</dd></dl>
+
+</details>
+<details name="styling">
+<summary><b>Backend (Express / Node)</b></summary>
+
+<dl><dd>
+
+<details name="styling-be">
+<summary><b>Naming (camelCase)</b></summary>
+
+> **TODO (backend team):** naming rules for variables, functions, files, routes and constants, with examples from the backend code.
+
+</details>
+<details name="styling-be">
+<summary><b>Folder structure</b></summary>
+
+> **TODO (backend team):** what goes in `routes/`, `controllers/`, `middleware/`, `services/` and `models/`.
+
+</details>
+<details name="styling-be">
+<summary><b>Comments</b></summary>
+
+> **TODO (backend team):** 2 or 3 real examples from the backend code: a file header, a function comment, and a comment explaining why.
+
+</details>
+<details name="styling-be">
+<summary><b>Other conventions</b></summary>
+
+> **TODO (backend team):** error handling, logging, linting and anything else the backend follows.
+
+</details>
+
+</dd></dl>
 
 </details>
