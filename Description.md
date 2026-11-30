@@ -160,7 +160,7 @@ All paths are under `backend/`.
 
 | File | What it does |
 |---|---|
-| `app.js` | Express entry point: CORS, request logging, GA4 middleware, mounts routes, `POST /api/log-frontend`, global error handler, and `node app.js` startup with `dotenv`. |
+| `app.js` | Express entry point: CORS, request logging, GA4 middleware, API-error GA4 middleware, mounts routes, `POST /api/log-frontend`, global error handler, and `node app.js` startup with `dotenv`. |
 | `services/config.js` | Builds injected dependencies: Firebase Admin, Firestore, Storage, Gemini/ADK analyzers, Cloud Logging, and GA4 tracker from environment variables. |
 | `config/firebaseAdmin.js` | Shared Firebase Admin app for auth, profile, and message routes (reuses the app started in `config.js` when present). |
 
@@ -177,7 +177,7 @@ All paths are under `backend/`.
 
 | File | What it does |
 |---|---|
-| `analyzeController.js` | Outfit submit, load analysis, serve private photo, on-demand style tips; GA4 `outfit_analyzed`. |
+| `analyzeController.js` | Outfit submit, load analysis, serve private photo, on-demand style tips; GA4 `outfit_upload_attempt`, `outfit_upload_success`, `outfit_analyzed`. |
 | `authController.js` | Sign-up, sign-in, session creation, Firebase test; GA4 `user_session_created`. |
 | `profileController.js` | Read and validate profile updates; GA4 `profile_saved`. |
 | `saveFavouritesController.js` | Toggle `favourite` on an owned outfit; GA4 `favorite_toggled`. |
@@ -193,12 +193,12 @@ All paths are under `backend/`.
 |---|---|
 | `analyzeService.js` | Full `/analyze` pipeline: download photo/audio from HTTPS URLs, call Gemini, save to Firestore/Storage, lifecycle logging. |
 | `outfits.js` | Firestore + Storage store: create pending outfit, complete analysis, favourites, fit lists, style journey queries. |
-| `gemini.js` | **Gemini Developer API** + **Google ADK**: `createAnalyzer` (scored outfit feedback), `createStyleMentor` (5 tips + best occasion), **`FeedbackTransformAgent`** (validates and normalizes model JSON with Zod). |
+| `gemini.js` | **Gemini Developer API** + **Google ADK**: `createAnalyzer` (scored outfit feedback), `createStyleMentor` (5 tips + best occasion), **`FeedbackTransformAgent`** (validates and normalizes model JSON with Zod); GA4 `gemini_api_call` on each model request. |
 | `authService.js` | Email/password sign-up and sign-in via Firebase Identity Toolkit REST API; creates/updates `users` documents on session. |
 | `profileService.js` | Reads and updates `users` profile fields (`name`, `styleGoal`, `aesthetics`, `photoURL`). |
 | `messageService.js` | Writes contact messages to `fitcheck_messages`. |
-| `logging.js` | Google Cloud Logging: `http_request`, `service_call`, `analyze_lifecycle`, `X-Request-Id`, `/api/log-frontend` handler. |
-| `ga4.js` | GA4 Measurement Protocol — server-side events without PII; reads `X-GA-Client-Id` from the browser. |
+| `logging.js` | Google Cloud Logging: `http_request`, `service_call`, `analyze_lifecycle`, `X-Request-Id`, `/api/log-frontend` handler; failed service calls record `errorName`, `errorCode`, `statusCode`. |
+| `ga4.js` | GA4 Measurement Protocol — server-side events without PII; reads `X-GA-Client-Id` from the browser; `createApiErrorMiddleware` emits `api_error` on failed API responses; tracking failures never break requests. |
 
 #### Middleware (`middleware/`)
 

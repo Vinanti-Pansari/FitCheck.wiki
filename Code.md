@@ -59,7 +59,7 @@ frontend/                    React SPA
 
 ```
 backend/                     Express / Node API
-├── app.js                 entry point — Express app, CORS, routes, error handler
+├── app.js                 entry point — Express app, CORS, GA4 + API-error middleware, routes
 ├── package.json           dependencies and npm start / npm test scripts
 ├── .env.example           required and optional environment variable names
 ├── config/
@@ -128,7 +128,7 @@ npm test                      # optional — node --test
 
 | Variable | Purpose |
 |---|---|
-| `GOOGLE_CLOUD_PROJECT` | Firebase / GCP project ID (`fitcheck-685be`) |
+| `GOOGLE_CLOUD_PROJECT` | Firebase / GCP project ID (see deploy section for production value) |
 | `FIREBASE_STORAGE_BUCKET` | Private bucket for backend photo copies |
 | `GEMINI_API_KEY` | Gemini Developer API key (not Vertex AI) |
 | `GEMINI_MODEL` | Model id (e.g. `gemini-flash-latest`) |
@@ -140,8 +140,8 @@ npm test                      # optional — node --test
 | `PORT` | Local port (default `5001`) |
 | `CORS_ALLOWED_ORIGINS` | Frontend origin allowed by CORS (e.g. `http://localhost:3000`) |
 | `FIREBASE_WEB_API_KEY` | Required for email/password auth routes |
-| `GA4_MEASUREMENT_ID` | Optional server-side GA4 (`G-…`) |
-| `GA4_API_SECRET` | Optional Measurement Protocol secret |
+| `GA4_MEASUREMENT_ID` | Optional server-side GA4 (`G-…`; alias `GA_MEASUREMENT_ID`) |
+| `GA4_API_SECRET` | Optional Measurement Protocol secret (alias `GA_API_SECRET`) |
 
 Never commit `.env` or API keys. See `backend/.env.example` for the full list.
 
@@ -174,7 +174,9 @@ gcloud run deploy fitcheck-frontend --source . --region us-west1 --project YOUR_
 <details name="code-deploy">
 <summary><b>Backend</b></summary>
 
-The backend deploys with **Cloud Run buildpacks** from the `backend/` folder (`npm start` → `node app.js`). Env vars and secrets (`GEMINI_API_KEY`, `FIREBASE_WEB_API_KEY`) must already be configured on the service in the Cloud Run console or via `gcloud run services update` — do not pass secrets on the command line.
+The backend deploys with **Cloud Run buildpacks** from the `backend/` folder (`npm start` → `node app.js`). Env vars and secrets (`GEMINI_API_KEY`, `FIREBASE_WEB_API_KEY`, optional `GA4_*`) must already be configured on the service in the Cloud Run console or via `gcloud run services update` — do not pass secrets on the command line.
+
+**Production GCP project:** `fitcheck-685be` (use this wherever the commands below say `YOUR_PROJECT_ID`).
 
 ```bash
 cd backend
@@ -185,8 +187,6 @@ gcloud run deploy fitcheck-api \
   --service-account fitcheck-api@YOUR_PROJECT_ID.iam.gserviceaccount.com \
   --allow-unauthenticated
 ```
-
-- Replace `YOUR_PROJECT_ID` with the Google Cloud project ID (production: `fitcheck-685be`).
 - `--source .` builds with Google Cloud buildpacks; `.gcloudignore` excludes `.env` and `node_modules`.
 - Set `CORS_ALLOWED_ORIGINS` to the live frontend URL after deploy, for example:
 

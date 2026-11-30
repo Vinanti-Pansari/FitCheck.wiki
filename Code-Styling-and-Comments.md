@@ -100,8 +100,8 @@ const journeyPoints = rangeWeeks.map((week) => ({
 | Constants | UPPER_SNAKE_CASE | `COLLECTIONS`, `FIT_LIST_PAGE_SIZE`, `REQUEST_ID_HEADER`, `GA4_CLIENT_ID_HEADER` |
 | Custom error classes | PascalCase + `Error` | `OutfitNotFoundError`, `ProfileNotFoundError` |
 | Firestore collection names | lowercase snake_case with prefix | `fitcheck_outfit_details`, `fitcheck_outfit_analysis_scores` |
-| Cloud Logging `logType` / GA4 event names | snake_case | `http_request`, `service_call`, `outfit_analyzed`, `user_session_created` |
-| Environment variables | UPPER_SNAKE_CASE | `GOOGLE_CLOUD_PROJECT`, `GEMINI_API_KEY`, `FIREBASE_STORAGE_BUCKET` |
+| Cloud Logging `logType` / GA4 event names | snake_case | `http_request`, `service_call`, `outfit_upload_attempt`, `outfit_upload_success`, `outfit_analyzed`, `gemini_api_call`, `api_error`, `user_session_created`, `profile_saved`, `favorite_toggled` |
+| Environment variables | UPPER_SNAKE_CASE | `GOOGLE_CLOUD_PROJECT`, `GEMINI_API_KEY`, `GA4_MEASUREMENT_ID`, `GA4_API_SECRET` |
 
 </details>
 <details name="styling-be">
@@ -156,10 +156,10 @@ router.get("/outfits/:outfitId/style-tips", getStyleTips); // Fresh AI tips, not
 
 - `services/logging.js` writes structured JSON to **Google Cloud Logging** (log name `fitcheck`) when `GOOGLE_CLOUD_PROJECT` is set; otherwise stdout.
 - Every HTTP request gets an `X-Request-Id` and an `http_request` log on response finish (method, path, status, `durationMs`).
-- External calls use `logger.logServiceCall(service, operation, fn)` — e.g. `Gemini` / `generateContent` with `durationMs` and `status: ok|error`.
+- External calls use `logger.logServiceCall(service, operation, fn)` — e.g. `Gemini` / `generateContent` with `durationMs` and `status: ok|error`; failures also store `errorName`, `errorCode`, and `statusCode` when available.
 - The `/analyze` pipeline logs `analyze_lifecycle` steps (download, Gemini, Firestore) with a fixed step number map.
 - Frontend events arrive at `POST /api/log-frontend` and land in `react-frontend-logs`.
-- GA4 server events use snake_case names and never include passwords, tokens, or PII (`services/ga4.js`).
+- GA4 server events use snake_case names and never include passwords, tokens, or PII (`services/ga4.js`). The browser sends `X-GA-Client-Id` so server events can join the same GA4 user. `createApiErrorMiddleware` tracks `api_error` on 4xx/5xx API responses. `safeTrackFromRequest` ensures analytics failures never change API responses.
 
 **Tests**
 
