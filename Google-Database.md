@@ -6,6 +6,7 @@ _Click a section to expand it._
 <summary><b>Part 1: Setup and structure</b></summary>
 
 <details name="setup">
+
 <summary><b>Shared setup</b></summary>
 
 1. Created Firebase project `fitcheck-685be` and enabled **Firestore** (Native mode) and **Storage**.
