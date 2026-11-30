@@ -1,10 +1,11 @@
-# Code
-
 **Repository:** [https://github.com/Vinanti-Pansari/FitCheck](https://github.com/Vinanti-Pansari/FitCheck)
 
 It holds all the code, HTML, images, media and supporting files for both the frontend and the backend.
 
-## Structure
+_Click a section to expand it._
+
+<details name="code">
+<summary><b>Structure</b></summary>
 
 ```
 FitCheck/
@@ -43,7 +44,9 @@ FitCheck/
 
 > **TODO:** the repo must have this structure. Move the frontend into `frontend/` and add the backend under `backend/`, then fill in the backend folder names to match.
 
-## Run it locally
+</details>
+<details name="code">
+<summary><b>Run it locally</b></summary>
 
 ```bash
 # Frontend
@@ -58,6 +61,10 @@ npm install
 npm start                 # TODO (backend team): port and required env values
 ```
 
-## Deploy
+</details>
+<details name="code">
+<summary><b>Deploy</b></summary>
 
 The frontend is built into a Docker image (`frontend/Dockerfile`) and deployed to **Cloud Run** (us-west1). TODO (backend team): backend deploy steps.
+
+</details>

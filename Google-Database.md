@@ -1,10 +1,11 @@
-# "Google Database"
-
 FitCheck uses **Google Cloud Firestore** (Native mode), in Firebase project `fitcheck-685be`. Photos and voice notes are stored in **Firebase Storage**, and Firestore keeps only their links.
 
-## Part 1: Setup and structure
+_Click a section to expand it._
 
-### Setup
+<details name="database">
+<summary><b>Part 1: Setup and structure</b></summary>
+
+#### Setup
 
 1. Created Firebase project `fitcheck-685be` and enabled **Firestore** (Native mode) and **Storage**.
 2. Enabled **Firebase Authentication** (email/password and Google).
@@ -13,9 +14,9 @@ FitCheck uses **Google Cloud Firestore** (Native mode), in Firebase project `fit
 
 > **TODO (backend team):** region of the database, and how the backend authenticates (service account).
 
-### Collections
+#### Collections
 
-#### `outfits`: one document per uploaded outfit (written by the frontend)
+##### `outfits`: one document per uploaded outfit (written by the frontend)
 
 | Field | Type | Example |
 |---|---|---|
@@ -30,7 +31,7 @@ FitCheck uses **Google Cloud Firestore** (Native mode), in Firebase project `fit
 
 > **TODO (backend team):** add the backend's collections the same way: users/profile, analysis results (scores, feedback, best occasion), favorites, style tips.
 
-### Firebase Storage folders
+#### Firebase Storage folders
 
 | Path | Holds |
 |---|---|
@@ -38,7 +39,7 @@ FitCheck uses **Google Cloud Firestore** (Native mode), in Firebase project `fit
 | `outfits/{userId}/{draftId}/voice.{ext}` | voice note (audio, under 10 MB) |
 | `profile/{userId}.jpg` | profile photo |
 
-### Security rules
+#### Security rules
 
 `firestore.rules`: a signed-in user can read only outfits where `userId` is their uid, and can create one only with those 8 fields. Outfits can't be edited or deleted from the app.
 
@@ -59,7 +60,9 @@ match /outfits/{outfitId} {
 
 > **TODO (screenshot):** Firestore console with the collections, and one document opened.
 
-## Part 2: How data is added, updated and removed
+</details>
+<details name="database">
+<summary><b>Part 2: How data is added, updated and removed</b></summary>
 
 | Action in the app | What changes | Query |
 |---|---|---|
@@ -77,3 +80,5 @@ match /outfits/{outfitId} {
 | Remove a photo before saving | No database change: the draft is discarded | none |
 
 > **TODO (screenshots, before and after):** for one add (new outfit), one update (favorite on and off) and one remove, show the Firestore document before and after.
+
+</details>

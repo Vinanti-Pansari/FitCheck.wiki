@@ -1,8 +1,9 @@
-# Demonstration of Application working
-
 Each screenshot shows the live app at [https://fitcheck-frontend-35306326656.us-west1.run.app](https://fitcheck-frontend-35306326656.us-west1.run.app).
 
-## 1. Results for each team member
+_Click a section to expand it._
+
+<details name="demo">
+<summary><b>1. Results for each team member</b></summary>
 
 Each member signed in with their own account and uploaded their own outfits. Each user sees only their own data.
 
@@ -14,7 +15,9 @@ Each member signed in with their own account and uploaded their own outfits. Eac
 
 > **TODO:** at least 2 members. Use the Home page and one Style Analysis page for each.
 
-## 2. Adding a new image to Google Photos changes the output
+</details>
+<details name="demo">
+<summary><b>2. Adding a new image to Google Photos changes the output</b></summary>
 
 1. **Before:** My Fits and the Home dashboard before the new outfit.
    ![](images/demo-gphotos-before.png)
@@ -25,7 +28,9 @@ Each member signed in with their own account and uploaded their own outfits. Eac
 4. **After:** the new Style Analysis result, and the updated totals, average score and Style Journey graph on Home.
    ![](images/demo-gphotos-after.png)
 
-## 3. How audio is gathered, and how it changes the output
+</details>
+<details name="demo">
+<summary><b>3. How audio is gathered, and how it changes the output</b></summary>
 
 On step 2 of Upload Outfit, the user either **records a voice note** in the browser (up to 2 minutes, using the microphone) or **uploads an audio file** (MP3, WAV or M4A, up to 25 MB). The audio is uploaded to Firebase Storage, and its link is sent with the photo for analysis, so Gemini can use what the user says (for example "I'm wearing this to a job interview and feel a bit overdressed") in its feedback.
 
@@ -37,7 +42,9 @@ On step 2 of Upload Outfit, the user either **records a voice note** in the brow
 
 > **TODO:** upload the same photo twice, once with and once without a voice note, and show both results side by side.
 
-## 4. Data stored in the "Google Database"
+</details>
+<details name="demo">
+<summary><b>4. Data stored in the "Google Database"</b></summary>
 
 > **TODO (screenshots):** Firebase console → Firestore, showing the collections and one outfit document; Firebase Storage, showing the `outfits/{userId}/{draftId}/` folder with `photo` and `voice` files.
 
@@ -46,7 +53,9 @@ On step 2 of Upload Outfit, the user either **records a voice note** in the brow
 
 See the ["Google Database"](Google-Database) page for the full structure.
 
-## 5. How the app uses the Google Gemini API (photo and audio)
+</details>
+<details name="demo">
+<summary><b>5. How the app uses the Google Gemini API (photo and audio)</b></summary>
 
 The frontend never calls Gemini directly. It uploads the files, then asks the backend to analyze them. The backend calls Gemini with both the photo and the audio.
 
@@ -75,7 +84,9 @@ The app then opens Style Analysis, which loads the result with `GET /api/getOutf
 ![](images/demo-gemini-request.png)
 ![](images/demo-gemini-response.png)
 
-## 6. ADK use and deployment of the agents
+</details>
+<details name="demo">
+<summary><b>6. ADK use and deployment of the agents</b></summary>
 
 FitCheck uses two Google ADK agents:
 
@@ -86,3 +97,5 @@ FitCheck uses two Google ADK agents:
 
 ![](images/demo-adk-code.png)
 ![](images/demo-adk-deployed.png)
+
+</details>

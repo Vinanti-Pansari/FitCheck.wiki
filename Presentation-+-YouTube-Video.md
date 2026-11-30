@@ -1,12 +1,15 @@
-# Presentation + YouTube Video
+_Click a section to expand it._
 
-## Presentation
+<details name="presentation">
+<summary><b>Presentation</b></summary>
 
 **PDF:** [Presentation.pdf](https://github.com/Vinanti-Pansari/FitCheck/blob/main/documentation/Presentation.pdf)
 
 > **TODO:** export the slide deck to PDF, name it `Presentation.pdf`, and add it to `documentation/`.
 
-## Video
+</details>
+<details name="presentation">
+<summary><b>Video</b></summary>
 
 **YouTube (unlisted):** TODO: link
 
@@ -22,3 +25,5 @@ The video covers, in order:
 6. Database: stored data, before and after changes
 7. Summary
 8. Analytics evaluation
+
+</details>

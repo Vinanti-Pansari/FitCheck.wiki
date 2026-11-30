@@ -1,6 +1,7 @@
-# Code Styling and Comments
+_Click a section to expand it._
 
-## Naming (camelCase)
+<details name="styling">
+<summary><b>Naming (camelCase)</b></summary>
 
 | What | Style | Examples |
 |---|---|---|
@@ -12,11 +13,15 @@
 | CSS classes | kebab-case | `hd-empty`, `look-hero`, `filter-btn` |
 | Logged event names | snake_case, as GA4 requires | `photo_selected`, `outfit_saved` |
 
-## Folder structure
+</details>
+<details name="styling">
+<summary><b>Folder structure</b></summary>
 
 Code is split by job: `pages/` (one folder per screen), `components/` (reusable UI), `hooks/` (reusable logic), `services/` (every call to the backend, Firebase and Google), `context/` and `redux/` (app state), `data/` (shared lists).
 
-## Comments
+</details>
+<details name="styling">
+<summary><b>Comments</b></summary>
 
 Files start with a comment saying what they do, and functions, hooks and non-obvious blocks have comments explaining what they do and why.
 
@@ -61,9 +66,13 @@ const journeyPoints = rangeWeeks.map((week) => ({
 }));
 ```
 
-## Other conventions
+</details>
+<details name="styling">
+<summary><b>Other conventions</b></summary>
 
 - Function components and hooks only, no class components.
 - Every API call has a timeout, and every error is turned into a plain message for the user by `services/apiError.js`.
 - No personal data is sent to Google Analytics or Cloud Logging: no passwords, tokens, typed text or full URLs.
 - ESLint with the `react-app` rules (from Create React App).
+
+</details>
