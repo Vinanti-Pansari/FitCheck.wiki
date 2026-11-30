@@ -5,13 +5,16 @@ _Click a section to expand it._
 <details name="database">
 <summary><b>Part 1: Setup and structure</b></summary>
 
-### Shared setup
+<details name="setup">
+<summary><b>Shared setup</b></summary>
 
 1. Created Firebase project `fitcheck-685be` and enabled **Firestore** (Native mode) and **Storage**.
 2. Enabled **Firebase Authentication** (email/password and Google).
 3. Added security rules (`storage.rules`) so that each user can only read and write their own files from the browser.
 
-### Frontend
+</details>
+<details name="setup">
+<summary><b>Frontend</b></summary>
 
 #### How the frontend connects
 
@@ -33,7 +36,9 @@ These rules apply to the frontend, which uploads to Storage directly from the br
 
 `storage.rules`: only the signed-in owner can read, upload or delete files in `outfits/{userId}/`, and uploads must be images or audio under 10 MB.
 
-### Backend
+</details>
+<details name="setup">
+<summary><b>Backend</b></summary>
 
 #### How the backend connects
 
@@ -48,6 +53,8 @@ The Express API uses the **Firebase Admin SDK**, started in `TODO: file` with a 
 #### Backend Storage
 
 > **TODO (backend team):** where the backend saves its own copy of each photo (for example `outfits/{outfitId}/photos/front.jpg`).
+
+</details>
 
 **Screenshots:** Firestore console with the collections, and one document opened.
 
