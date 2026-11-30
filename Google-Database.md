@@ -42,7 +42,11 @@ These rules apply to the frontend, which uploads to Storage directly from the br
 <details name="setup">
 <summary><b>Backend</b></summary>
 
-#### How the backend connects
+<dl><dd>
+<br>
+
+<details name="setup-be">
+<summary><b>How the backend connects</b></summary>
 
 The Express API uses the **Firebase Admin SDK**, started in `backend/services/config.js` (main outfit APIs) and `backend/config/firebaseAdmin.js` (auth and profile routes). On **Cloud Run**, credentials come from the attached service account via `applicationDefault()` — not from a downloaded key file.
 
@@ -71,7 +75,9 @@ Every protected route runs `requireAuthentication` (`backend/middleware/auth.js`
 
 [![FeedbackTransformAgent class and ADK validation tests](images/adk-feedback-transform-agent.png)](images/adk-feedback-transform-agent.png)
 
-#### Backend collections
+</details>
+<details name="setup-be">
+<summary><b>Backend collections</b></summary>
 
 The backend writes these Firestore collections (defined in `backend/services/outfits.js` as `COLLECTIONS`):
 
@@ -154,7 +160,17 @@ The backend writes these Firestore collections (defined in `backend/services/out
 
 [![Gemini request payload with photo and voice note](images/gemini-payload-photo-voice.png)](images/gemini-payload-photo-voice.png)
 
-#### Backend Storage
+</details>
+<details name="setup-be">
+<summary><b>Firestore data shape</b></summary>
+
+One outfit's fields as returned by `GET /api/getOutfitAnalysis` (details, media, analysis and scores merged).
+
+[![Full stored analysis — outfit, media, analysis, and scores fields](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
+
+</details>
+<details name="setup-be">
+<summary><b>Backend Storage</b></summary>
 
 When `POST /api/analyze` runs, the backend downloads the frontend's draft URLs, saves its **own copy** in the private bucket, and stores the paths on `fitcheck_outfit_media`:
 
@@ -166,12 +182,8 @@ When `POST /api/analyze` runs, the backend downloads the frontend's draft URLs, 
 `PhotoStoragePath` and `AudioStoragePath` on the media document point to these objects. `PhotoUrl` may be a signed URL or the relative API path `/api/outfits/{outfitId}/photo`.
 
 </details>
-<details name="setup">
-<summary><b>Firestore data shape</b></summary>
 
-One outfit's fields as returned by `GET /api/getOutfitAnalysis`.
-
-[![Full stored analysis — outfit, media, analysis, and scores fields](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
+</dd></dl>
 
 </details>
 
