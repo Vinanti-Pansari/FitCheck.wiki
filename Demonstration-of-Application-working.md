@@ -81,17 +81,17 @@ On step 2 of Upload Outfit, the user either **records a voice note** in the brow
 
 Outfits and their results are stored in **Firestore**. The photo and voice files are stored in **Firebase Storage**, and Firestore keeps their links. See the ["Google Database"](Google-Database) page for the full structure.
 
-**Firestore: collections**
+**Firestore: collections** (see [Google Database](Google-Database) for field tables — `fitcheck_outfit_details`, `fitcheck_outfit_media`, `fitcheck_outfit_analysis`, `fitcheck_outfit_analysis_scores`, `users`)
 
-⬇️ DROP SCREENSHOT HERE: Firestore with the collections listed
+[![Full analysis API response — fields stored across Firestore collections](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
 
-**Firestore: one outfit document**
+**Firestore: one outfit document** (fields returned by `GET /api/getOutfitAnalysis`)
 
-⬇️ DROP SCREENSHOT HERE: one outfit document opened, showing its fields
+[![Gemini raw JSON before ADK saves to Firestore](images/gemini-json-before-adk.png)](images/gemini-json-before-adk.png)
 
-**Firebase Storage: an outfit's files**
+**Backend Storage: photo and voice paths** (`outfits/{outfitId}/photos/front.*` and `outfits/{outfitId}/audio/voice-note.*`)
 
-⬇️ DROP SCREENSHOT HERE: the outfits/{userId}/{draftId}/ folder with the photo and voice files
+[![Photo and voice note in the backend Gemini payload](images/gemini-payload-photo-voice.png)](images/gemini-payload-photo-voice.png)
 
 </details>
 <details name="demo">
