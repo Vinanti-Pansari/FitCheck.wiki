@@ -99,6 +99,11 @@ The app calls these APIs; the backend runs the Firestore query.
 | Change the profile photo | **Update** `photoURL` on the profile | `PATCH /api/profile` with `{ photoURL }` | TODO (backend) |
 | Home dashboard | **Read** averages and weekly scores | `GET /api/getAverageAnalysis`, `GET /api/getStyleJourney` | TODO (backend) |
 
+> **TODO (backend team):** replace each "TODO (backend)" above with the real Firestore query from the backend code, and add a screenshot of that code. Format example only, not the real names:
+> `db.collection("outfits").where("userId", "==", uid).orderBy("createdAt", "desc").limit(10)`
+
+**How data is removed:** untapping the heart removes an outfit from the user's favorites (`PUT /api/saveFavourites` with `favourite: false`). TODO (backend team): add any other delete the backend does.
+
 </details>
 
 </dd></dl>
