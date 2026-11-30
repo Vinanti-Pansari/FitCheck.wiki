@@ -1,11 +1,11 @@
-**Report (PDF):** [Analytics&Logging.pdf](https://github.com/Vinanti-Pansari/FitCheck/blob/main/documentation/Analytics&Logging.pdf)
-
-> **TODO:** add the report PDF to `documentation/` and check the link.
-
 _Click a section to expand it._
 
-<details name="analytics">
-<summary><b>Summary</b></summary>
+<details name="analytics" open>
+<summary><b>Frontend</b></summary>
+
+<dl><dd>
+
+**Report (PDF):** [Analytics&Logging – Frontend](https://github.com/Vinanti-Pansari/FitCheck/blob/main/documentation/Analytics%26Logging.pdf)
 
 **Google Analytics 4 (frontend):** `react-ga4` records every page view, and a global listener records every button press, form submit, dropdown change and file choice. Named events include `photo_selected`, `voice_note_uploaded`, `outfit_saved`, `favorites_filter_clicked` and `profile_saved`. Code: `frontend/src/services/analytics.js`.
 
@@ -16,6 +16,19 @@ _Click a section to expand it._
 - sign-out, including the 2-hour inactivity timeout,
 - every Google Analytics event, and uncaught errors.
 
-**Backend:** TODO (backend team): server-side Analytics and Cloud Logging.
+</dd></dl>
+<br>
+</details>
 
+<details name="analytics">
+<summary><b>Backend</b></summary>
+
+<dl><dd>
+
+**Report (PDF):** TODO (backend team): add the backend Analytics&Logging PDF link here.
+
+**Server-side Analytics and Cloud Logging:** TODO (backend team).
+
+</dd></dl>
+<br>
 </details>
