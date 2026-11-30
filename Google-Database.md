@@ -16,7 +16,11 @@ _Click a section to expand it._
 
 #### Collections
 
-##### `outfits`: one document per uploaded outfit (written by the frontend)
+Each collection says which part of the app writes to it: the **frontend** (React, straight to Firestore) or the **backend** (Express API).
+
+##### `outfits`: one document per uploaded outfit
+
+**Written by:** frontend (`services/outfitStorage.js`). **Read by:** backend APIs.
 
 | Field | Type | Example |
 |---|---|---|
@@ -29,9 +33,15 @@ _Click a section to expand it._
 | `analysisId` | string | the `outfitId` returned by the analysis |
 | `createdAt` | timestamp | server time |
 
-> **TODO (backend team):** add the backend's collections the same way: users/profile, analysis results (scores, feedback, best occasion), favorites, style tips.
+##### Backend collections
+
+**Written by:** backend.
+
+> **TODO (backend team):** add each backend collection the same way (name, "Written by", and a field table): users/profile, analysis results (scores, feedback, best occasion), favorites, style tips.
 
 #### Firebase Storage folders
+
+**Written by:** frontend (photos and voice notes upload straight from the browser).
 
 | Path | Holds |
 |---|---|
@@ -64,20 +74,22 @@ match /outfits/{outfitId} {
 <details name="database">
 <summary><b>Part 2: How data is added, updated and removed</b></summary>
 
-| Action in the app | What changes | Query |
-|---|---|---|
-| Upload an outfit: photo step | **Add** file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/photo.jpg"))` |
-| Upload an outfit: voice step | **Add** file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/voice.webm"))` |
-| Analysis finishes | **Add** an `outfits` document | `addDoc(collection(db, "outfits"), { userId, outfitName, … })` |
-| Analysis (backend) | **Add** the analysis result | TODO (backend): e.g. `db.collection(...).doc(outfitId).set(...)` |
-| Open My Fits | **Read** the user's outfits, newest first, 1 page at a time | `GET /api/getMyFitList?page=N` → TODO (backend query, e.g. `where("userId","==",uid).orderBy("createdAt","desc")`) |
-| Open Favorites, pick a style | **Read** favorites in that category | `GET /api/getFavouriteList?page=N&category=Casual` → TODO (backend query) |
-| Tap the heart on a fit | **Update** the favorite flag | `PUT /api/saveFavourites` with `{ outfitId, favourite: true }` |
-| Untap the heart | **Update** (remove from favorites) | `PUT /api/saveFavourites` with `{ outfitId, favourite: false }` |
-| Save the profile | **Update** name, style goal, aesthetics | `PATCH /api/profile` |
-| Change the profile photo | **Add / replace** the file and **update** `photoURL` | `uploadBytes(ref(storage, "profile/{uid}.jpg"))`, then `PATCH /api/profile { photoURL }` |
-| Home dashboard | **Read** averages and weekly scores | `GET /api/getAverageAnalysis`, `GET /api/getStyleJourney` |
-| Remove a photo before saving | No database change: the draft is discarded | none |
+**Done by:** **Frontend** means the React app writes straight to Firestore or Storage. **Backend API** means the app calls the API, and the backend runs the query.
+
+| Action in the app | Done by | What changes | Query |
+|---|---|---|---|
+| Upload an outfit: photo step | Frontend | **Add** file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/photo.jpg"))` |
+| Upload an outfit: voice step | Frontend | **Add** file to Storage | `uploadBytes(ref(storage, "outfits/{uid}/{draftId}/voice.webm"))` |
+| Analysis finishes | Frontend | **Add** an `outfits` document | `addDoc(collection(db, "outfits"), { userId, outfitName, … })` |
+| Analysis | Backend API | **Add** the analysis result | TODO (backend): e.g. `db.collection(...).doc(outfitId).set(...)` |
+| Open My Fits | Backend API | **Read** the user's outfits, newest first, 1 page at a time | `GET /api/getMyFitList?page=N` → TODO (backend query, e.g. `where("userId","==",uid).orderBy("createdAt","desc")`) |
+| Open Favorites, pick a style | Backend API | **Read** favorites in that category | `GET /api/getFavouriteList?page=N&category=Casual` → TODO (backend query) |
+| Tap the heart on a fit | Backend API | **Update** the favorite flag | `PUT /api/saveFavourites` with `{ outfitId, favourite: true }` |
+| Untap the heart | Backend API | **Update** (remove from favorites) | `PUT /api/saveFavourites` with `{ outfitId, favourite: false }` |
+| Save the profile | Backend API | **Update** name, style goal, aesthetics | `PATCH /api/profile` |
+| Change the profile photo | Frontend + Backend API | **Add / replace** the file and **update** `photoURL` | `uploadBytes(ref(storage, "profile/{uid}.jpg"))`, then `PATCH /api/profile { photoURL }` |
+| Home dashboard | Backend API | **Read** averages and weekly scores | `GET /api/getAverageAnalysis`, `GET /api/getStyleJourney` |
+| Remove a photo before saving | Frontend | No database change: the draft is discarded | none |
 
 > **TODO (screenshots, before and after):** for one add (new outfit), one update (favorite on and off) and one remove, show the Firestore document before and after.
 
