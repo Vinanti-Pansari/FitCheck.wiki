@@ -13,21 +13,17 @@ Each team member signed in with their own account and uploaded their own outfits
 |---|---|
 | [![Vinanti's Home dashboard](images/demo-vinanti-home.png)](images/demo-vinanti-home.png) | [![Vinanti's Style Analysis result](images/demo-vinanti-style-analysis.png)](images/demo-vinanti-style-analysis.png) |
 
-**Prachee Patil: Home dashboard**
+**Prachee Patil**
 
-⬇️ DROP SCREENSHOT HERE: Prachee's Home page
+| Home dashboard: 5 outfits, average score 76/100, Style Journey | Style Analysis: "Pink denim jacket striped top" (Traveling outfit), score 85 |
+|---|---|
+| [![Prachee's Home dashboard](images/demo-prachee-home.png)](images/demo-prachee-home.png) | [![Prachee's Style Analysis result](images/demo-prachee-style-analysis.png)](images/demo-prachee-style-analysis.png) |
 
-**Prachee Patil: Style Analysis result**
+**Varsha Vinod**
 
-⬇️ DROP SCREENSHOT HERE: one of Prachee's Style Analysis pages
-
-**Varsha Vinod: Home dashboard**
-
-⬇️ DROP SCREENSHOT HERE: Varsha's Home page
-
-**Varsha Vinod: Style Analysis result**
-
-⬇️ DROP SCREENSHOT HERE: one of Varsha's Style Analysis pages
+| Home dashboard: 1 outfit, average score 85/100, Style Journey | Style Analysis: "Navy sheer top and jeans" (Party), score 85 |
+|---|---|
+| [![Varsha's Home dashboard](images/demo-varsha-home.png)](images/demo-varsha-home.png) | [![Varsha's Style Analysis result](images/demo-varsha-style-analysis.png)](images/demo-varsha-style-analysis.png) |
 
 </details>
 <details name="demo">
@@ -91,17 +87,17 @@ With the voice note, Gemini changes the title, the score (95 → 90) and the fee
 
 Outfits and their results are stored in **Firestore**. The photo and voice files are stored in **Firebase Storage**, and Firestore keeps their links. See the ["Google Database"](Google-Database) page for the full structure.
 
-**Firestore: collections** (see [Google Database](Google-Database) for field tables — `fitcheck_outfit_details`, `fitcheck_outfit_media`, `fitcheck_outfit_analysis`, `fitcheck_outfit_analysis_scores`, `users`)
+**Firestore: collections**
 
-[![Full analysis API response — fields stored across Firestore collections](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
+⬇️ DROP SCREENSHOT HERE: Firestore with the collections listed
 
-**Firestore: one outfit document** (fields returned by `GET /api/getOutfitAnalysis`)
+**Firestore: one outfit document**
 
-[![Gemini raw JSON before ADK saves to Firestore](images/gemini-json-before-adk.png)](images/gemini-json-before-adk.png)
+⬇️ DROP SCREENSHOT HERE: one outfit document opened, showing its fields
 
-**Backend Storage: photo and voice paths** (`outfits/{outfitId}/photos/front.*` and `outfits/{outfitId}/audio/voice-note.*`)
+**Firebase Storage: an outfit's files**
 
-[![Photo and voice note in the backend Gemini payload](images/gemini-payload-photo-voice.png)](images/gemini-payload-photo-voice.png)
+⬇️ DROP SCREENSHOT HERE: the outfits/{userId}/{draftId}/ folder with the photo and voice files
 
 </details>
 <details name="demo">
