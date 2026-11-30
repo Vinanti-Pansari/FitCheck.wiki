@@ -1,65 +1,105 @@
 Each screenshot shows the live app at [https://fitcheck-frontend-35306326656.us-west1.run.app](https://fitcheck-frontend-35306326656.us-west1.run.app).
 
-_Click a section to expand it._
+_Click a section to expand it. Click any screenshot to open it full size._
 
 <details name="demo">
 <summary><b>1. Results for each team member</b></summary>
 
-Each member signed in with their own account and uploaded their own outfits. Each user sees only their own data.
+Each team member signed in with their own account and uploaded their own outfits. Each user sees only their own outfits, scores and Style Journey.
 
-| Member | Home dashboard | Style Analysis result |
-|---|---|---|
-| Vinanti Pansari | ![](images/demo-user1-home.png) | ![](images/demo-user1-analysis.png) |
-| Prachee Patil | ![](images/demo-user2-home.png) | ![](images/demo-user2-analysis.png) |
-| Varsha Vinod | ![](images/demo-user3-home.png) | ![](images/demo-user3-analysis.png) |
+**Vinanti Pansari: Home dashboard**
 
-> **TODO:** at least 2 members. Use the Home page and one Style Analysis page for each.
+⬇️ DROP SCREENSHOT HERE: Vinanti's Home page
+
+**Vinanti Pansari: Style Analysis result**
+
+⬇️ DROP SCREENSHOT HERE: one of Vinanti's Style Analysis pages
+
+**Prachee Patil: Home dashboard**
+
+⬇️ DROP SCREENSHOT HERE: Prachee's Home page
+
+**Prachee Patil: Style Analysis result**
+
+⬇️ DROP SCREENSHOT HERE: one of Prachee's Style Analysis pages
+
+**Varsha Vinod: Home dashboard**
+
+⬇️ DROP SCREENSHOT HERE: Varsha's Home page
+
+**Varsha Vinod: Style Analysis result**
+
+⬇️ DROP SCREENSHOT HERE: one of Varsha's Style Analysis pages
 
 </details>
 <details name="demo">
 <summary><b>2. Adding a new image to Google Photos changes the output</b></summary>
 
-1. **Before:** My Fits and the Home dashboard before the new outfit.
-   ![](images/demo-gphotos-before.png)
-2. **Add the photo:** a new outfit photo added to the user's Google Photos account.
-   ![](images/demo-gphotos-added.png)
-3. **Pick it in FitCheck:** Upload Outfit → Choose photo → **From Google Photos**, then choose the new photo in the Google Photos Picker.
-   ![](images/demo-gphotos-picker.png)
-4. **After:** the new Style Analysis result, and the updated totals, average score and Style Journey graph on Home.
-   ![](images/demo-gphotos-after.png)
+FitCheck reads photos from the user's **Google Photos** account through the Google Photos Picker. Adding a new photo there and analyzing it in FitCheck updates the user's results.
+
+**Step 1: Before.** The Home dashboard before the new outfit (number of outfits, average score and Style Journey).
+
+⬇️ DROP SCREENSHOT HERE: Home before
+
+**Step 2: Add the photo to Google Photos.** A new outfit photo uploaded to the user's Google Photos account.
+
+⬇️ DROP SCREENSHOT HERE: the new photo in Google Photos
+
+**Step 3: Pick it in FitCheck.** Upload Outfit → Choose photo → **From Google Photos**, then the new photo is selected in the picker.
+
+⬇️ DROP SCREENSHOT HERE: the Google Photos Picker with the photo selected
+
+**Step 4: The new result.** Gemini's scores and feedback for the new outfit.
+
+⬇️ DROP SCREENSHOT HERE: Style Analysis for the new outfit
+
+**Step 5: After.** The Home dashboard now counts one more outfit, and the average score and Style Journey include it.
+
+⬇️ DROP SCREENSHOT HERE: Home after
 
 </details>
 <details name="demo">
 <summary><b>3. How audio is gathered, and how it changes the output</b></summary>
 
-On step 2 of Upload Outfit, the user either **records a voice note** in the browser (up to 2 minutes, using the microphone) or **uploads an audio file** (MP3, WAV or M4A, up to 25 MB). The audio is uploaded to Firebase Storage, and its link is sent with the photo for analysis, so Gemini can use what the user says (for example "I'm wearing this to a job interview and feel a bit overdressed") in its feedback.
+On step 2 of Upload Outfit, the user either **records a voice note** in the browser (up to 2 minutes, using the microphone) or **uploads an audio file** (MP3, WAV or M4A, up to 25 MB). The audio is saved to Firebase Storage, and its link is sent with the photo for analysis, so Gemini can use what the user says in its feedback.
 
-| | Screenshot |
-|---|---|
-| Recording a voice note | ![](images/demo-audio-record.png) |
-| Same photo **without** a voice note: result | ![](images/demo-audio-without.png) |
-| Same photo **with** a voice note: result | ![](images/demo-audio-with.png) |
+**Gathering audio: recording a voice note**
 
-> **TODO:** upload the same photo twice, once with and once without a voice note, and show both results side by side.
+⬇️ DROP SCREENSHOT HERE: the voice step while recording or after recording
+
+**Same photo, without a voice note.** The result uses the photo only.
+
+⬇️ DROP SCREENSHOT HERE: Style Analysis without a voice note
+
+**Same photo, with a voice note** (for example: "I'm wearing this to a job interview and feel a bit overdressed"). The feedback now reflects what the user said.
+
+⬇️ DROP SCREENSHOT HERE: Style Analysis with a voice note
 
 </details>
 <details name="demo">
 <summary><b>4. Data stored in the "Google Database"</b></summary>
 
-> **TODO (screenshots):** Firebase console → Firestore, showing the collections and one outfit document; Firebase Storage, showing the `outfits/{userId}/{draftId}/` folder with `photo` and `voice` files.
+Outfits and their results are stored in **Firestore**. The photo and voice files are stored in **Firebase Storage**, and Firestore keeps their links. See the ["Google Database"](Google-Database) page for the full structure.
 
-![](images/demo-firestore.png)
-![](images/demo-storage.png)
+**Firestore: collections**
 
-See the ["Google Database"](Google-Database) page for the full structure.
+⬇️ DROP SCREENSHOT HERE: Firestore with the collections listed
+
+**Firestore: one outfit document**
+
+⬇️ DROP SCREENSHOT HERE: one outfit document opened, showing its fields
+
+**Firebase Storage: an outfit's files**
+
+⬇️ DROP SCREENSHOT HERE: the outfits/{userId}/{draftId}/ folder with the photo and voice files
 
 </details>
 <details name="demo">
 <summary><b>5. How the app uses the Google Gemini API (photo and audio)</b></summary>
 
-The frontend never calls Gemini directly. It uploads the files, then asks the backend to analyze them. The backend calls Gemini with both the photo and the audio.
+The frontend never calls Gemini directly. It uploads the photo and voice note to Firebase Storage, then asks the backend to analyze them. The backend sends **both the photo and the audio** to Gemini, saves the result in Firestore, and returns an `outfitId`.
 
-**Request from the app**: `POST /api/analyze`
+**Call 1: the app asks for an analysis.** `POST /api/analyze` with the photo link, the voice note link and the outfit details.
 
 ```json
 {
@@ -71,18 +111,27 @@ The frontend never calls Gemini directly. It uploads the files, then asks the ba
 }
 ```
 
-**Response**:
+The backend answers with the id of the saved result:
 
 ```json
 { "status": "success", "outfitId": "ed676136-32b4-4d0b-8488-10065ce8c318" }
 ```
 
-The app then opens Style Analysis, which loads the result with `GET /api/getOutfitAnalysis?userId=…&outfitId=…`, and the Tips page loads `GET /api/outfits/{outfitId}/style-tips`.
+⬇️ DROP SCREENSHOT HERE: Network tab, the analyze request's Payload
 
-> **TODO (screenshots):** the Network tab showing the `analyze` request and response; one full `getOutfitAnalysis` response; the backend code that calls Gemini with the image and audio.
+⬇️ DROP SCREENSHOT HERE: Network tab, the analyze request's Response
 
-![](images/demo-gemini-request.png)
-![](images/demo-gemini-response.png)
+**Call 2: the app loads the result.** `GET /api/getOutfitAnalysis?userId=…&outfitId=…` returns Gemini's scores (color harmony, style matching, balance and layering, accessories), the overall score and the feedback.
+
+⬇️ DROP SCREENSHOT HERE: Network tab, the getOutfitAnalysis Response
+
+**Call 3: style tips.** `GET /api/outfits/{outfitId}/style-tips` returns the best occasion and the style tips shown on the Tips page.
+
+⬇️ DROP SCREENSHOT HERE: Network tab, the style-tips Response
+
+**Backend code that calls Gemini with the photo and audio**
+
+⬇️ DROP SCREENSHOT HERE: the backend Gemini call (from the backend team)
 
 </details>
 <details name="demo">
@@ -90,12 +139,15 @@ The app then opens Style Analysis, which loads the result with `GET /api/getOutf
 
 FitCheck uses two Google ADK agents:
 
-- **AestheticAnalyzer**: analyzes each outfit when it is uploaded.
-- **StyleMentor**: writes the style tips and recommendations.
+- **AestheticAnalyzer** analyzes each outfit when it is uploaded.
+- **StyleMentor** writes the style tips and recommendations.
 
-> **TODO (backend team):** screenshots of the agent code and of the agents deployed (Cloud Run or Agent Engine console).
+**Agent code**
 
-![](images/demo-adk-code.png)
-![](images/demo-adk-deployed.png)
+⬇️ DROP SCREENSHOT HERE: the AestheticAnalyzer and StyleMentor code (from the backend team)
+
+**Deployed agents**
+
+⬇️ DROP SCREENSHOT HERE: the agents deployed in the Google Cloud console (from the backend team)
 
 </details>
