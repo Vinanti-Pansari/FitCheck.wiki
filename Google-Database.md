@@ -70,7 +70,10 @@ The Express API uses the **Firebase Admin SDK**, started in `TODO: file` with a 
 <details name="database">
 <summary><b>Part 2: How data is added, updated and removed</b></summary>
 
-### Frontend: uploaded directly to Firebase Storage
+<dl><dd>
+
+<details name="changes">
+<summary><b>Frontend: uploaded directly to Firebase Storage</b></summary>
 
 | Action in the app | What changes | Query |
 |---|---|---|
@@ -79,7 +82,9 @@ The Express API uses the **Firebase Admin SDK**, started in `TODO: file` with a 
 | Change the profile photo | **Add / replace** the profile photo file | `uploadBytes(ref(storage, "profile/{uid}.jpg"))` |
 | Remove a photo before saving | No database change: the draft is discarded | none |
 
-### Backend: through the API
+</details>
+<details name="changes">
+<summary><b>Backend: through the API</b></summary>
 
 The app calls these APIs; the backend runs the Firestore query.
 
@@ -93,6 +98,10 @@ The app calls these APIs; the backend runs the Firestore query.
 | Save the profile | **Update** name, style goal, aesthetics | `PATCH /api/profile` | TODO (backend) |
 | Change the profile photo | **Update** `photoURL` on the profile | `PATCH /api/profile` with `{ photoURL }` | TODO (backend) |
 | Home dashboard | **Read** averages and weekly scores | `GET /api/getAverageAnalysis`, `GET /api/getStyleJourney` | TODO (backend) |
+
+</details>
+
+</dd></dl>
 
 ### Before and after
 
