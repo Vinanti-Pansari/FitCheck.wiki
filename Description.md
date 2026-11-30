@@ -1,5 +1,5 @@
 
-<details>
+<details name="description">
 <summary><b>Commit History</b> (frontend and backend)</summary>
 
 #### Frontend commits
@@ -22,7 +22,7 @@ In the order they were taken.
 | <a href="https://github.com/user-attachments/assets/39bea1f5-ab0b-47e7-9a3f-ddd8095e3fe8"><img src="https://github.com/user-attachments/assets/39bea1f5-ab0b-47e7-9a3f-ddd8095e3fe8" alt="BE_Commits3" width="420"></a><br>**Backend 3** | <a href="https://github.com/user-attachments/assets/46110318-caed-4e07-b6cf-fb2ff958fbe8"><img src="https://github.com/user-attachments/assets/46110318-caed-4e07-b6cf-fb2ff958fbe8" alt="BE_Commits4" width="420"></a><br>**Backend 4** |
 
 </details>
-<details>
+<details name="description">
 <summary><b>Issue Board</b> (5 screenshots over time)</summary>
 
 The project board at 5 points during the project, oldest first.
@@ -34,7 +34,7 @@ The project board at 5 points during the project, oldest first.
 | <a href="https://github.com/user-attachments/assets/413f3372-df9b-48eb-8fe3-b4196666f1ca"><img src="https://github.com/user-attachments/assets/413f3372-df9b-48eb-8fe3-b4196666f1ca" alt="issue_board8" width="420"></a><br>**5. TODO: date** |   |
 
 </details>
-<details>
+<details name="description">
 <summary><b>Frontend Code Files</b></summary>
 
 All paths are under `frontend/src/`.
@@ -89,7 +89,7 @@ All paths are under `frontend/src/`.
 | `components/` | Reusable UI, such as `Navbar`, `Sidebar`, `FitCard`, `JourneyGraph`, `Modal`, `Loader`, `Toast`, `StyleAnalysis/*`. |
 
 </details>
-<details>
+<details name="description">
 <summary><b>Backend Code Files</b></summary>
 
 All paths are under `backend/`.
