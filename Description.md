@@ -156,6 +156,77 @@ All paths are under `frontend/src/`.
 
 All paths are under `backend/`.
 
-> **TODO (backend team):** list the backend files the same way as [Frontend Code Files](Description-Frontend-Code-Files): routes, controllers, services (Gemini, ADK agents), middleware (auth, CORS) and models.
+#### App setup
+
+| File | What it does |
+|---|---|
+| `app.js` | Express entry point: CORS, request logging, GA4 middleware, mounts routes, `POST /api/log-frontend`, global error handler, and `node app.js` startup with `dotenv`. |
+| `services/config.js` | Builds injected dependencies: Firebase Admin, Firestore, Storage, Gemini/ADK analyzers, Cloud Logging, and GA4 tracker from environment variables. |
+| `config/firebaseAdmin.js` | Shared Firebase Admin app for auth, profile, and message routes (reuses the app started in `config.js` when present). |
+
+#### Routes (`routes/`)
+
+| File | What it does |
+|---|---|
+| `fitcheckRoutes.js` | Main API: `POST /analyze`, `GET /getOutfitAnalysis`, fits lists, favourites, style journey, averages, outfit photo, style tips, contact message. |
+| `authRoutes.js` | `POST /signin`, `/signup`, `/session` (Firebase token → user record), `/firebase-test`. |
+| `profileRoutes.js` | `GET` and `PATCH /api/profile` for the signed-in user's profile. |
+| `firebaseTestRoutes.js` | Dev route to confirm Firestore connectivity. |
+
+#### Controllers (`controllers/`)
+
+| File | What it does |
+|---|---|
+| `analyzeController.js` | Outfit submit, load analysis, serve private photo, on-demand style tips; GA4 `outfit_analyzed`. |
+| `authController.js` | Sign-up, sign-in, session creation, Firebase test; GA4 `user_session_created`. |
+| `profileController.js` | Read and validate profile updates; GA4 `profile_saved`. |
+| `saveFavouritesController.js` | Toggle `favourite` on an owned outfit; GA4 `favorite_toggled`. |
+| `myFitListController.js` | Paginated list of the user's outfits with scores and signed photo URLs. |
+| `favouriteListController.js` | Paginated favourites, optional category filter. |
+| `averageAnalysisController.js` | Home dashboard averages (overall score, criteria, saved count). |
+| `styleJourneyController.js` | Weekly score buckets for the Home Style Journey graph. |
+| `messageController.js` | Validates and saves the Contact form to Firestore. |
+
+#### Services (`services/`)
+
+| File | What it does |
+|---|---|
+| `analyzeService.js` | Full `/analyze` pipeline: download photo/audio from HTTPS URLs, call Gemini, save to Firestore/Storage, lifecycle logging. |
+| `outfits.js` | Firestore + Storage store: create pending outfit, complete analysis, favourites, fit lists, style journey queries. |
+| `gemini.js` | **Gemini Developer API** + **Google ADK**: `createAnalyzer` (scored outfit feedback), `createStyleMentor` (5 tips + best occasion), **`FeedbackTransformAgent`** (validates and normalizes model JSON with Zod). |
+| `authService.js` | Email/password sign-up and sign-in via Firebase Identity Toolkit REST API; creates/updates `users` documents on session. |
+| `profileService.js` | Reads and updates `users` profile fields (`name`, `styleGoal`, `aesthetics`, `photoURL`). |
+| `messageService.js` | Writes contact messages to `fitcheck_messages`. |
+| `logging.js` | Google Cloud Logging: `http_request`, `service_call`, `analyze_lifecycle`, `X-Request-Id`, `/api/log-frontend` handler. |
+| `ga4.js` | GA4 Measurement Protocol — server-side events without PII; reads `X-GA-Client-Id` from the browser. |
+
+#### Middleware (`middleware/`)
+
+| File | What it does |
+|---|---|
+| `auth.js` | `requireAuthentication` — verifies `Authorization: Bearer <Firebase ID token>`, sets `req.user` (used on outfit and profile APIs). |
+| `verifyFirebaseToken.js` | Lighter check for `POST /api/auth/session` — sets `req.firebaseUser`. |
+
+**CORS** is configured in `app.js` (not a separate file): allows all origins, exposes `X-Request-Id`, and permits `Authorization`, `Content-Type`, and `X-GA-Client-Id`.
+
+#### Models (`models/`)
+
+No separate model classes yet — `models/` is a placeholder. Data shapes are enforced with **Zod** schemas in `services/gemini.js` and field validation in controllers.
+
+#### Scripts and tests
+
+| File | What it does |
+|---|---|
+| `scripts/verify-ga4.js` | Sends one test event to GA4's debug Measurement Protocol endpoint. |
+| `test/*.test.js` | `node --test` coverage for API routes, logging, GA4, auth, and outfit flows. |
+
+#### Project and deployment files (under `backend/`)
+
+| File | What it does |
+|---|---|
+| `package.json` | Dependencies (Express, Firebase Admin, Gemini, ADK, Cloud Logging) and `npm start` / `npm test`. |
+| `.env.example` | Required settings (project, bucket, Gemini) and optional GA4 Measurement Protocol vars. |
+| `.gcloudignore` | Excludes `.env`, credentials, and `node_modules` from Cloud Run source deploys. |
+| `README.md` | API reference, Firestore schema, and Cloud Run deploy notes. |
 
 </details>
