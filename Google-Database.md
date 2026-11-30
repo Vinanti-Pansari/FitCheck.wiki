@@ -35,10 +35,19 @@ These rules apply to the frontend, which uploads to Storage directly from the br
 
 ### Backend
 
-> **TODO (backend team):**
-> - How the backend connects: Firebase Admin SDK on Cloud Run, the service account, and the database region.
-> - How each API call checks the user (Firebase ID token).
-> - Each backend collection with a field table (field, type, example): users/profile, analysis results (scores, feedback, best occasion), favorites, style tips.
+#### How the backend connects
+
+The Express API uses the **Firebase Admin SDK**, started in `TODO: file` with a service account on Cloud Run. It is not limited by the security rules, so every API call first checks the user's **Firebase ID token** (sent by the app as `Authorization: Bearer <token>`).
+
+> **TODO (backend team):** the file that starts the Admin SDK, the service account used on Cloud Run, the database region, and the middleware that checks the token.
+
+#### Backend collections
+
+> **TODO (backend team):** each collection with a field table (field, type, example): users/profile, analysis results (scores, feedback, best occasion), favorites, style tips.
+
+#### Backend Storage
+
+> **TODO (backend team):** where the backend saves its own copy of each photo (for example `outfits/{outfitId}/photos/front.jpg`).
 
 **Screenshots:** Firestore console with the collections, and one document opened.
 
