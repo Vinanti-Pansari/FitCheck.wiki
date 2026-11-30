@@ -1,5 +1,3 @@
-All the code, HTML, images, media and supporting files for the frontend and the backend are in one repository: [https://github.com/Vinanti-Pansari/FitCheck](https://github.com/Vinanti-Pansari/FitCheck)
-
 _Click a section to expand it._
 
 <details name="code">
