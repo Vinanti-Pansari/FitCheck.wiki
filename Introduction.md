@@ -1,5 +1,9 @@
 # Fitcheck
 
+## Application Link
+
+[[Visit the FitCheck application](https://fitcheck-frontend-35306326556.us-west1.run.app/)](https://fitcheck-frontend-35306326556.us-west1.run.app/)
+
 **FitCheck** is a personal styling and outfit-analysis application that helps users explore their personal style, improve outfit choices, and build confidence in what they wear.
 
 The application provides users with a personalized space to upload outfits, receive style insights, discover their aesthetic, and find inspiration for future looks. FitCheck makes fashion more approachable, creative, and personalized.
@@ -44,8 +48,5 @@ FitCheck’s mission is to make personal styling feel approachable, creative, an
 
 FitCheck aims to create a space where everyone can explore their taste, experiment with fashion, and feel confident in what they wear.
 
-## Application Link
-
-[[Visit the FitCheck application](https://fitcheck-frontend-35306326556.us-west1.run.app/)](https://fitcheck-frontend-35306326556.us-west1.run.app/)
 
 > *FitCheck — Your style. Your confidence.*
