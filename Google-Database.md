@@ -228,6 +228,10 @@ Screenshots showing what changes when a user uploads an outfit or toggles a favo
 | **Update** a favorite (heart on) | `fitcheck_outfit_details.favourite` | `favourite: false` | `favourite: true` |
 | **Remove** a favorite (heart off) | `fitcheck_outfit_details.favourite` | `favourite: true` | `favourite: false` |
 
+**Favorite toggle in the app** (same outfit — heart off vs heart on; Favorites page updates when `favourite: true`)
+
+[![My Fits: heart off, heart on, and Favorites page after saving](images/favorites-heart-toggle.png)](images/favorites-heart-toggle.png)
+
 **After a successful analyze** (`POST /api/analyze` then `GET /api/getOutfitAnalysis`)
 
 [![Analysis and scores saved — API response showing all fields](images/api-analyze-and-get-outfit-analysis.png)](images/api-analyze-and-get-outfit-analysis.png)
