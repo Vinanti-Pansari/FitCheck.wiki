@@ -4,9 +4,10 @@ _Click a section to expand it._
 
 <details name="database">
 <summary><b>Part 1: Setup and structure</b></summary>
-<b></b>
-<details name="setup">
 
+<dl><dd>
+
+<details name="setup">
 <summary><b>Shared setup</b></summary>
 
 1. Created Firebase project `fitcheck-685be` and enabled **Firestore** (Native mode) and **Storage**.
@@ -56,6 +57,8 @@ The Express API uses the **Firebase Admin SDK**, started in `TODO: file` with a 
 > **TODO (backend team):** where the backend saves its own copy of each photo (for example `outfits/{outfitId}/photos/front.jpg`).
 
 </details>
+
+</dd></dl>
 
 **Screenshots:** Firestore console with the collections, and one document opened.
 
