@@ -44,7 +44,7 @@ _Click a section to expand it._
 
 | Report | Link |
 |---|---|
-| **Analytics&Logging – Backend** (PDF) | TODO (backend team) |
+| **Analytics&Logging – Backend** (PDF, 15 slides) | **[Open the PDF](https://github.com/Vinanti-Pansari/FitCheck/blob/main/documentation/FitCheck-Backend-GA4-Analytics-Report.pdf)** |
 
 ### 📊 Server-side Analytics (GA4 Measurement Protocol)
 
