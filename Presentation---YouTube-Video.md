@@ -11,9 +11,9 @@ _Click a section to expand it._
 <details name="presentation">
 <summary><b>Video</b></summary>
 
-**YouTube (unlisted):https://youtu.be/FRdXdG21G5g
+YouTube (unlisted):https://youtu.be/FRdXdG21G5g
 
-**Recording: 
+Recording: https://drive.google.com/file/d/1A6VZkLF2jp8hItKUVwH7jel2uD_llKJ7/view?usp=sharing
 
 The video covers, in order:
 
