@@ -11,9 +11,9 @@ _Click a section to expand it._
 <details name="presentation">
 <summary><b>Video</b></summary>
 
-**YouTube (unlisted):** TODO: link
+**YouTube (unlisted):https://youtu.be/FRdXdG21G5g
 
-**Recording:** [Presentation.mp4](TODO: link)
+**Recording: 
 
 The video covers, in order:
 
